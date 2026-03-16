@@ -1,4 +1,5 @@
 import Hero from "@/components/sections/Hero";
+import FocusAreas from "@/components/sections/FocusAreas";
 import FeaturedProjects from "@/components/sections/FeaturedProjects";
 import Experience from "@/components/sections/Experience";
 import Education from "@/components/sections/Education";
@@ -10,11 +11,12 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <FocusAreas />
       <FeaturedProjects />
       <Experience />
-      <Education />
       <ProofOfWork />
       <Skills />
+      <Education />
       <Contact />
     </>
   );

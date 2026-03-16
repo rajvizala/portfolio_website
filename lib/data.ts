@@ -5,14 +5,34 @@ export const personal = {
   email: "rajvisinhzala@gmail.com",
   linkedin: "https://linkedin.com/in/rajvizala7107",
   github: "https://github.com/rajvizala",
+  availability: "Open to AI platform, backend, and full-stack engineering roles",
 } as const;
 
 export const hero = {
-  tagline: "Full-Stack Developer & AI Engineer",
+  eyebrow: "Build dossier / 2026 / AI engineer + full-stack software engineer",
+  tagline: "Systems that reason, scale, and still feel sharp on the surface.",
+  intro:
+    "I work across production AI systems, backend infrastructure, and modern web products. The throughline is simple: build useful software with strong technical foundations, clear visual taste, and zero patience for generic execution.",
   valueProps: [
-    "Building scalable systems and intelligent applications.",
-    "Specializing in Distributed Systems, RAG Pipelines, and Production ML.",
-    "Creating data-driven products that scale, reason, and deliver impact.",
+    "Retrieval systems, agent workflows, and model-serving pipelines built with observability from day one.",
+    "Backend architecture shaped around reliability: APIs, queues, caching, search, graph data, and cloud infrastructure.",
+    "Product interfaces in Next.js and TypeScript that make complex systems feel understandable, fast, and deliberate.",
+  ],
+  metrics: [
+    { value: "55-60%", label: "inference cost reduction delivered in production" },
+    { value: "99.9%", label: "uptime for interoperable AI platform tooling" },
+    { value: "800+", label: "knowledge-base pages processed for RAG search" },
+    { value: "40%", label: "infrastructure and GPU savings through optimization" },
+  ],
+  signatureStack: [
+    "Next.js",
+    "TypeScript",
+    "Python",
+    "RAG",
+    "LangGraph",
+    "FastAPI",
+    "PostgreSQL",
+    "Observability",
   ],
 } as const;
 
@@ -60,13 +80,13 @@ export const experiences = [
   {
     company: "Turabit LLC",
     companyUrl: "https://turabit.com",
-    role: "Jr. Software Engineer",
+    role: "Jr. Software Engineer (NLP)",
     location: "Gujarat, India",
     dateRange: "Jan 2024 — Jul 2024",
     bullets: [
-      "Designed and deployed a production-grade REST microservice, containerized with Docker and integrated into CI/CD pipelines.",
-      "Optimized backend memory management, reducing cloud infrastructure costs by 40% while ensuring low-latency API responses.",
-      "Built a modular workflow orchestration engine integrating Jira and ServiceNow.",
+      "Engineered a production-grade custom entity detection microservice based on DistilBERT that achieved 92%+ accuracy and scaled across large customer datasets.",
+      "Optimized Mistral-7B and Mixtral-8x7B deployments with quantization and vLLM paged attention, reducing GPU requirements by 40% for high-throughput inference.",
+      "Designed modular multi-step reasoning workflows with LangGraph and OpenAI APIs, improving reliability for production automation use cases.",
     ],
   },
   {
@@ -76,10 +96,31 @@ export const experiences = [
     location: "Gujarat, India",
     dateRange: "Sept 2023 — Dec 2023",
     bullets: [
-      "Architected a hybrid search system with PostgreSQL and dynamic metadata filtering, improving query accuracy by 60% and reducing lookup costs by 30%.",
-      "Developed a robust web data ingestion microservice with API rate limiting and distributed task queues.",
-      "Engineered backend pipelines using Elasticsearch with optimized indexing, achieving 20% reduction in retrieval latency.",
+      "Introduced a hybrid RAG architecture with metadata filtering that improved retrieval accuracy by 60% while reducing lookup costs by 30%.",
+      "Developed a robust web scraping and ingestion microservice with rate limiting and distributed processing for high-volume knowledge pipelines.",
+      "Integrated Elasticsearch and Milvus with optimized indexing and sharding strategies, reducing retrieval latency by 20% under real production load.",
     ],
+  },
+] as const;
+
+export const focusAreas = [
+  {
+    title: "Production AI Systems",
+    description:
+      "Retrieval, evaluation, and agentic workflows designed for latency budgets, feedback loops, and real operating constraints.",
+    chips: ["RAG", "LangGraph", "Model serving", "Evaluation", "Observability"],
+  },
+  {
+    title: "Backend and Platform Engineering",
+    description:
+      "APIs, microservices, queues, caching layers, and data models designed to stay dependable as usage and complexity both rise.",
+    chips: ["FastAPI", "Flask", "Docker", "Kubernetes", "PostgreSQL"],
+  },
+  {
+    title: "Modern Full-Stack Product Work",
+    description:
+      "Frontend work with product taste: interfaces that can carry serious technical depth without looking or behaving like internal tools.",
+    chips: ["Next.js", "TypeScript", "React", "Tailwind", "Framer Motion"],
   },
 ] as const;
 
@@ -87,14 +128,19 @@ export const projects = [
   {
     id: "collegebot",
     title: "CollegeBot",
-    subtitle: "Production RAG Pipeline",
+    subtitle: "Production RAG Assistant",
     description:
-      "Architected and deployed a full-stack production RAG system that scraped and processed 800+ university web pages, implementing hybrid retrieval (FAISS + BM25) with reranking to improve answer precision from 68% to 82%.",
+      "A university knowledge assistant built as a production-minded RAG system, scraping and processing 800+ web pages with hybrid retrieval and reranking.",
     highlights: [
-      "Added intelligent in-memory caching and API optimizations, reducing average response time from 6s to 3s.",
-      "Owned end-to-end delivery from data ingestion to monitoring, resulting in ~40% reduction in manual support tickets.",
+      "Improved answer precision from 68% to 82% using FAISS, BM25, and reranking.",
+      "Cut average response time from 6s to 3s with caching and backend tuning.",
+      "Owned the full stack from ingestion and retrieval to monitoring and deployment.",
     ],
-    tech: ["LangChain", "Zephyr-7B", "FAISS", "Flask"],
+    tech: ["LangChain", "FAISS", "BM25", "Flask", "Python", "Ubuntu"],
+    category: "AI / Backend",
+    status: "Built",
+    year: "2025",
+    featured: true,
     link: null,
   },
   {
@@ -102,12 +148,110 @@ export const projects = [
     title: "Smart Library Assistant",
     subtitle: "Full-Stack Mobile Backend",
     description:
-      "Led backend development of a Django REST API with SQLite database, user authentication, and transaction logic for 500+ book records, ensuring reliable performance under multi-user load.",
+      "A full-stack library experience with backend APIs, authentication, recommendations, and voice-aware interactions for catalog discovery.",
     highlights: [
-      "Built TF-IDF content-based recommendation engine and integrated natural language query understanding.",
-      "Delivered full end-to-end system including voice features and deployment.",
+      "Built a Django REST backend for 500+ book records with reliable multi-user performance.",
+      "Added TF-IDF recommendations and natural-language query understanding for faster discovery.",
+      "Delivered the end-to-end product including voice features and deployment.",
     ],
-    tech: ["Django", "Flutter", "Snips-NLU"],
+    tech: ["Django", "Flutter", "SQLite", "Snips-NLU", "REST API"],
+    category: "Full-Stack / Mobile",
+    status: "Built",
+    year: "2024",
+    featured: true,
+    link: null,
+  },
+  {
+    id: "agentops-studio",
+    title: "AgentOps Studio",
+    subtitle: "AI workflow control plane",
+    description:
+      "A future flagship project: a polished Next.js platform for tracing agent runs, comparing prompt versions, monitoring evaluation drift, and rolling out model changes safely.",
+    highlights: [
+      "Planned as a full-stack showcase combining beautiful product UX with deep AI infrastructure concepts.",
+      "Would include live traces, dataset-backed eval dashboards, prompt versioning, and incident-aware rollback flows.",
+      "Designed to demonstrate senior-level product engineering in Next.js, TypeScript, and backend services.",
+    ],
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "OpenTelemetry",
+    ],
+    category: "Full-Stack / AI Infra",
+    status: "Planned",
+    year: "Concept",
+    featured: true,
+    link: null,
+  },
+  {
+    id: "graphshield",
+    title: "GraphShield",
+    subtitle: "Real-time fraud intelligence platform",
+    description:
+      "A graph-powered event processing system for spotting risky transaction patterns in real time, with a decision dashboard tailored for analysts and engineering teams.",
+    highlights: [
+      "Would combine event streaming, graph relationships, and risk scoring to surface anomalies before manual review.",
+      "Frontend concept includes operator timelines, incident clusters, and explainable risk signals built in Next.js.",
+      "Strong fit for showcasing Kafka, Neo4j, TypeScript dashboards, and production backend architecture.",
+    ],
+    tech: ["Next.js", "TypeScript", "Kafka", "Neo4J", "FastAPI", "Redis"],
+    category: "Backend / Full-Stack",
+    status: "Planned",
+    year: "Concept",
+    featured: false,
+    link: null,
+  },
+  {
+    id: "multimodal-research-workbench",
+    title: "Multimodal Research Workbench",
+    subtitle: "Research copilot for papers, code, and experiments",
+    description:
+      "A collaborative workspace for ingesting papers, code repos, experiment logs, and notes into one searchable system with grounded summaries and reusable experiment memory.",
+    highlights: [
+      "Would use RAG and multimodal indexing to connect PDFs, notebooks, GitHub references, and benchmark outputs.",
+      "Ideal for demonstrating productized AI workflows instead of one-off demos.",
+      "Could include experiment comparison views, citation-aware chat, and exportable technical briefs.",
+    ],
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "Python",
+      "Vector Search",
+      "PostgreSQL",
+      "LangGraph",
+    ],
+    category: "AI / Full-Stack",
+    status: "Planned",
+    year: "Concept",
+    featured: false,
+    link: null,
+  },
+  {
+    id: "ops-copilot",
+    title: "Ops Copilot",
+    subtitle: "Incident-aware runbook and support assistant",
+    description:
+      "A support engineering platform that converts internal docs, tickets, metrics, and deployment history into guided runbooks for faster operational response.",
+    highlights: [
+      "Would connect observability signals and knowledge retrieval to produce context-rich troubleshooting flows.",
+      "Strong product case study for AI UX, backend systems integration, and practical enterprise automation.",
+      "Planned with role-based access, feedback loops, and measurable support deflection analytics.",
+    ],
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "OpenSearch",
+      "Grafana",
+    ],
+    category: "AI / Platform",
+    status: "Planned",
+    year: "Concept",
+    featured: false,
     link: null,
   },
 ] as const;
@@ -115,31 +259,44 @@ export const projects = [
 export const skillCategories = [
   {
     name: "Languages",
-    skills: ["Python", "C++", "C", "Java", "SQL", "TypeScript", "Go", "Rust"],
+    skills: ["Python", "TypeScript", "SQL", "Go", "Rust", "Java", "C++", "C"],
+  },
+  {
+    name: "Frontend & Product",
+    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Responsive UI"],
   },
   {
     name: "Backend & Distributed",
     skills: [
+      "FastAPI",
+      "Django",
+      "Flask",
+      "Node.js",
+      "REST APIs",
+      "Microservices",
       "Docker",
       "Kubernetes",
       "Apache Kafka",
-      "Microservices",
-      "FastAPI",
-      "Spring Boot",
-      "Django",
-      "Flask",
-      "REST APIs",
     ],
   },
   {
-    name: "Cloud & DevOps",
-    skills: ["AWS", "Lambda", "DynamoDB", "S3", "EC2", "Linux", "Git", "CI/CD"],
+    name: "AI & ML Systems",
+    skills: [
+      "RAG",
+      "LangChain",
+      "LangGraph",
+      "vLLM",
+      "DistilBERT",
+      "Mistral",
+      "Mixtral",
+      "Evaluation",
+    ],
   },
   {
     name: "Databases & Search",
     skills: [
-      "MySQL",
       "PostgreSQL",
+      "MySQL",
       "MongoDB",
       "Neo4J",
       "Elasticsearch",
@@ -148,7 +305,7 @@ export const skillCategories = [
     ],
   },
   {
-    name: "AI & Observability",
-    skills: ["LangFuse", "Grafana", "LangChain", "LangGraph"],
+    name: "Cloud & Observability",
+    skills: ["AWS", "Lambda", "DynamoDB", "S3", "EC2", "Linux", "LangFuse", "Grafana", "CI/CD"],
   },
 ] as const;

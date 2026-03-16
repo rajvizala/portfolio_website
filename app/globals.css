@@ -3,28 +3,62 @@
 @tailwind utilities;
 
 :root {
-  --background: #faf9f6;
-  --foreground: #1a1a1a;
-  --accent: #c45a2c;
-  --accent-muted: #e8a889;
-  --muted: #6b6b6b;
-  --border: #e5e3dc;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f0f0f;
-    --foreground: #f5f5f0;
-    --accent: #e07a52;
-    --accent-muted: #b85a35;
-    --muted: #9a9a9a;
-    --border: #2a2a2a;
-  }
+  --background: #040404;
+  --background-elevated: #0c0c0c;
+  --foreground: #f4e7d8;
+  --accent: #ff7a00;
+  --accent-muted: #ffb063;
+  --secondary-accent: #ffcf9f;
+  --muted: #b7a694;
+  --border: rgba(255, 122, 0, 0.18);
+  --surface: rgba(12, 12, 12, 0.88);
+  --surface-strong: rgba(16, 16, 16, 0.96);
+  --ring: rgba(255, 122, 0, 0.28);
+  --shadow-color: 0 0 0;
 }
 
 body {
   color: var(--foreground);
-  background: var(--background);
+  background:
+    radial-gradient(circle at top right, rgba(255, 122, 0, 0.18), transparent 24%),
+    radial-gradient(circle at 12% 24%, rgba(255, 122, 0, 0.08), transparent 18%),
+    linear-gradient(180deg, #070707 0%, #040404 54%, #090603 100%);
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  font-feature-settings: "ss01" 1, "cv02" 1;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, rgba(255, 122, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(255, 122, 0, 0.05) 1px, transparent 1px);
+  background-size: 112px 112px, 112px 112px;
+  opacity: 0.42;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 96%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(255, 122, 0, 0.035) 100%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 46px,
+      rgba(255, 255, 255, 0.018) 47px,
+      transparent 48px
+    );
+  opacity: 0.52;
 }
 
 * {
@@ -35,4 +69,14 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+::selection {
+  background: rgba(255, 122, 0, 0.24);
+  color: var(--foreground);
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
 }
