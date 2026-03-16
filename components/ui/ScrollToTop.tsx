@@ -8,7 +8,7 @@ export default function ScrollToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 400);
+    const onScroll = () => setVisible(window.scrollY > 600);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -21,10 +21,10 @@ export default function ScrollToTop() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.8 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground-secondary)] shadow-lg transition-all hover:border-[var(--accent)]/50 hover:text-[var(--accent)] sm:bottom-8 sm:right-8"
+          className="fixed bottom-6 right-6 z-40 flex h-10 w-10 items-center justify-center border border-[var(--gray-800)] bg-black text-[var(--gray-500)] transition-colors hover:border-[var(--green)] hover:text-[var(--green)]"
           aria-label="Scroll to top"
         >
-          <ArrowUp size={18} />
+          <ArrowUp size={16} />
         </motion.button>
       )}
     </AnimatePresence>

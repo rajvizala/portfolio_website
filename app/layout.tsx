@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["400", "500", "600", "700"],
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -11,17 +17,18 @@ const inter = Inter({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  variable: "--font-mono",
+  weight: ["400", "500", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Rajvi Zala | AI Engineer & Full-Stack Developer",
+  title: "Rajvi Zala -- AI Engineer",
   description:
-    "AI Engineer & Full-Stack Developer building production-grade AI pipelines, distributed backends, and scalable full-stack applications. Specializing in RAG systems, ML infrastructure, and distributed systems.",
+    "AI Engineer & Full-Stack Developer. Building production-grade AI pipelines, distributed backends, and scalable systems.",
   openGraph: {
-    title: "Rajvi Zala | AI Engineer & Full-Stack Developer",
+    title: "Rajvi Zala -- AI Engineer",
     description:
-      "AI Engineer & Full-Stack Developer building intelligent systems that scale.",
+      "Building intelligent systems that scale. RAG pipelines, distributed ML, full-stack applications.",
   },
 };
 
@@ -31,8 +38,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen font-sans antialiased">
         <Header />
         <main>{children}</main>
         <Footer />

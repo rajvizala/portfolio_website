@@ -6,30 +6,24 @@ import ProofOfWork from "@/components/sections/ProofOfWork";
 import Skills from "@/components/sections/Skills";
 import Contact from "@/components/sections/Contact";
 import ScrollToTop from "@/components/ui/ScrollToTop";
-
-function SectionDivider() {
-  return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent" />
-    </div>
-  );
-}
+import Marquee from "@/components/ui/Marquee";
+import { marqueeItems } from "@/lib/data";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <SectionDivider />
+      <div className="border-y border-[var(--gray-800)] py-5">
+        <Marquee items={marqueeItems} speed={45} />
+        <div className="mt-3">
+          <Marquee items={[...marqueeItems].reverse()} speed={50} reverse />
+        </div>
+      </div>
       <FeaturedProjects />
-      <SectionDivider />
       <Experience />
-      <SectionDivider />
       <Education />
-      <SectionDivider />
       <Skills />
-      <SectionDivider />
       <ProofOfWork />
-      <SectionDivider />
       <Contact />
       <ScrollToTop />
     </>
