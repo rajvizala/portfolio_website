@@ -1,85 +1,124 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Brain, Server, Cloud, Database, Activity } from "lucide-react";
 import { skillCategories } from "@/lib/data";
 
-const iconMap: Record<string, React.ReactNode> = {
-  code: <Code2 size={18} />,
-  brain: <Brain size={18} />,
-  server: <Server size={18} />,
-  cloud: <Cloud size={18} />,
-  database: <Database size={18} />,
-  activity: <Activity size={18} />,
-};
-
-const accentColors = [
-  "text-[var(--accent)] bg-[var(--accent)]/10",
-  "text-[var(--accent-2)] bg-[var(--accent-2)]/10",
-  "text-[var(--accent-3)] bg-[var(--accent-3)]/10",
-  "text-sky-400 bg-sky-400/10",
-  "text-pink-400 bg-pink-400/10",
-  "text-orange-400 bg-orange-400/10",
+const row1 = [
+  "Python",
+  "TypeScript",
+  "Go",
+  "Rust",
+  "C++",
+  "Java",
+  "SQL",
+  "LangChain",
+  "LangGraph",
+  "PyTorch",
+  "Hugging Face",
+  "FAISS",
+  "vLLM",
 ];
 
-const pillColors = [
-  "ring-[var(--accent)]/15 text-[var(--fg-2)] hover:ring-[var(--accent)]/35 hover:text-[var(--fg)]",
-  "ring-[var(--accent-2)]/15 text-[var(--fg-2)] hover:ring-[var(--accent-2)]/35 hover:text-[var(--fg)]",
-  "ring-[var(--accent-3)]/15 text-[var(--fg-2)] hover:ring-[var(--accent-3)]/35 hover:text-[var(--fg)]",
-  "ring-sky-400/15 text-[var(--fg-2)] hover:ring-sky-400/35 hover:text-[var(--fg)]",
-  "ring-pink-400/15 text-[var(--fg-2)] hover:ring-pink-400/35 hover:text-[var(--fg)]",
-  "ring-orange-400/15 text-[var(--fg-2)] hover:ring-orange-400/35 hover:text-[var(--fg)]",
+const row2 = [
+  "FastAPI",
+  "Django",
+  "Flask",
+  "Apache Kafka",
+  "Docker",
+  "Kubernetes",
+  "AWS",
+  "PostgreSQL",
+  "MongoDB",
+  "Neo4j",
+  "Elasticsearch",
+  "Redis",
+  "LangFuse",
+  "Grafana",
+  "Prometheus",
 ];
+
+function MarqueeRow({
+  items,
+  direction,
+}: {
+  items: string[];
+  direction: "left" | "right";
+}) {
+  const doubled = [...items, ...items];
+  return (
+    <div className="overflow-hidden py-2">
+      <div
+        className={`flex gap-0 whitespace-nowrap ${
+          direction === "left" ? "marquee-left" : "marquee-right"
+        }`}
+      >
+        {doubled.map((item, i) => (
+          <span
+            key={i}
+            className="label inline-flex shrink-0 items-center text-[var(--fg-2)]"
+          >
+            <span className="px-5 transition-colors hover:text-[var(--orange)]">
+              {item}
+            </span>
+            <span className="text-[var(--border)]">·</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function Skills() {
   return (
-    <section id="skills" className="scroll-mt-20 px-4 py-24 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
+    <section id="skills" className="scroll-mt-20 py-24">
+      {/* Header inside padded container */}
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          className="mb-16"
+          className="mb-14 border-b border-[var(--border)] pb-6"
         >
-          <span className="section-label">Toolkit</span>
-          <h2 className="mb-3 text-3xl font-extrabold tracking-tight text-[var(--fg)] sm:text-4xl md:text-5xl">
+          <span className="label mb-2 block text-[var(--fg-2)]">Toolkit</span>
+          <h2 className="text-3xl font-extrabold tracking-tight text-[var(--fg)] sm:text-4xl lg:text-5xl">
             Skills
           </h2>
-          <p className="max-w-2xl text-base text-[var(--fg-2)] sm:text-lg">
-            Technologies, tools, and frameworks I use to build production-ready
-            systems and AI applications.
-          </p>
         </motion.div>
+      </div>
 
+      {/* Full-width marquees */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="mb-16 space-y-1 border-t border-b border-[var(--border)] py-5"
+      >
+        <MarqueeRow items={row1} direction="left" />
+        <MarqueeRow items={row2} direction="right" />
+      </motion.div>
+
+      {/* Detailed category grid */}
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {skillCategories.map((category, i) => (
+          {skillCategories.map((cat, i) => (
             <motion.div
-              key={category.name}
-              initial={{ opacity: 0, y: 20 }}
+              key={cat.name}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.4, delay: i * 0.07 }}
-              className="group rounded-2xl border border-[var(--border)] bg-white/[0.025] p-6 transition-all duration-300 hover:border-[var(--accent)]/15 hover:shadow-lg hover:shadow-black/20"
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: i * 0.06 }}
+              className="border border-[var(--border)] p-5 transition-colors hover:border-[var(--orange)]/30"
             >
-              {/* Icon + name */}
-              <div className="mb-5 flex items-center gap-3">
-                <div
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${accentColors[i % accentColors.length]}`}
-                >
-                  {iconMap[category.icon]}
-                </div>
-                <h3 className="text-sm font-semibold text-[var(--fg)]">
-                  {category.name}
-                </h3>
-              </div>
-
-              {/* Skill pills */}
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill) => (
+              <span className="label mb-3 block text-[var(--orange)]">
+                {cat.name}
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {cat.skills.map((skill) => (
                   <span
                     key={skill}
-                    className={`cursor-default rounded-lg bg-white/[0.04] px-3 py-1.5 text-xs font-medium ring-1 transition-all duration-150 ${pillColors[i % pillColors.length]}`}
+                    className="mono rounded bg-[var(--border)] px-2 py-1 text-[0.68rem] text-[var(--fg-2)]"
                   >
                     {skill}
                   </span>
