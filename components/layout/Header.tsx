@@ -21,23 +21,26 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--surface)]/88 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[rgba(4,4,4,0.94)] backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="group flex min-w-0 items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,var(--accent),var(--accent-muted))] text-base font-bold text-white shadow-[0_20px_40px_-22px_rgb(var(--shadow-color)/0.7)]">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-[var(--accent)] bg-[var(--background-elevated)] font-mono text-sm font-semibold tracking-[0.2em] text-[var(--accent)]">
             RZ
           </span>
           <span className="min-w-0">
-            <span className="block truncate text-sm font-semibold tracking-tight text-[var(--foreground)] sm:text-base">
+            <span className="block truncate font-mono text-[10px] uppercase tracking-[0.28em] text-[var(--muted)] sm:text-[11px]">
+              Build dossier
+            </span>
+            <span className="block truncate text-sm font-semibold tracking-[0.02em] text-[var(--foreground)] sm:text-base">
               {personal.name}
             </span>
             <span className="block truncate text-xs text-[var(--muted)]">
-              AI Engineer and Full-Stack Builder
+              AI engineer / backend / full-stack
             </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--background-elevated)]/80 p-1.5 lg:flex">
+        <nav className="hidden items-center gap-1 border border-[var(--border)] bg-[var(--background-elevated)] px-2 py-2 lg:flex">
           {navLinks.map((link) => {
             const isActive = link.href === "/projects" && pathname === "/projects";
 
@@ -45,10 +48,10 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                className={`px-3 py-2 font-mono text-[10px] uppercase tracking-[0.22em] transition xl:px-4 ${
                   isActive
-                    ? "bg-[var(--accent)] text-white"
-                    : "text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
+                    ? "bg-[var(--accent)] text-black"
+                    : "text-[var(--muted)] hover:bg-[rgba(255,122,0,0.08)] hover:text-[var(--foreground)]"
                 }`}
               >
                 {link.label}
@@ -59,16 +62,16 @@ export default function Header() {
 
         <a
           href={`mailto:${personal.email}`}
-          className="hidden items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--background-elevated)]/92 px-4 py-2.5 text-sm font-semibold text-[var(--foreground)] transition hover:border-[var(--accent)]/30 hover:text-[var(--accent)] lg:inline-flex"
+          className="hidden items-center gap-2 border border-[var(--accent)] px-4 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--foreground)] transition hover:bg-[var(--accent)] hover:text-black lg:inline-flex"
         >
           <Mail size={16} />
-          Let&apos;s build
+          Contact
         </a>
 
         <button
           type="button"
           aria-label="Toggle menu"
-          className="rounded-2xl border border-[var(--border)] bg-[var(--background-elevated)]/88 p-2.5 text-[var(--foreground)] lg:hidden"
+          className="border border-[var(--border)] bg-[var(--background-elevated)] p-2.5 text-[var(--foreground)] lg:hidden"
           onClick={() => setMobileOpen((o) => !o)}
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -76,13 +79,13 @@ export default function Header() {
       </div>
 
       {mobileOpen && (
-        <nav className="absolute inset-x-4 top-[calc(100%-2px)] rounded-[28px] border border-[var(--border)] bg-[var(--surface-strong)] px-5 py-5 shadow-[0_28px_60px_-28px_rgb(var(--shadow-color)/0.7)] backdrop-blur lg:hidden">
+        <nav className="absolute inset-x-4 top-[calc(100%-2px)] border border-[var(--border)] bg-[var(--surface-strong)] px-5 py-5 shadow-[0_28px_60px_-28px_rgb(var(--shadow-color)/0.7)] backdrop-blur lg:hidden">
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-2xl px-3 py-3 text-sm font-medium text-[var(--foreground)] transition hover:bg-[var(--background-elevated)] hover:text-[var(--accent)]"
+                className="border border-transparent px-3 py-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--foreground)] transition hover:border-[var(--border)] hover:bg-[var(--background-elevated)] hover:text-[var(--accent)]"
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
@@ -90,7 +93,7 @@ export default function Header() {
             ))}
             <a
               href={`mailto:${personal.email}`}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(135deg,var(--accent),var(--accent-muted))] px-4 py-3 text-sm font-semibold text-white"
+              className="mt-2 inline-flex items-center justify-center gap-2 border border-[var(--accent)] bg-[var(--accent)] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-black"
             >
               <Mail size={16} />
               Contact me

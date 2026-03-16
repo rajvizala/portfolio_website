@@ -9,14 +9,14 @@ export const personal = {
 } as const;
 
 export const hero = {
-  eyebrow: "AI systems, backend platforms, and polished product experiences",
-  tagline: "AI Engineer and Full-Stack Software Engineer building systems that scale, reason, and feel exceptional to use.",
+  eyebrow: "Build dossier / 2026 / AI engineer + full-stack software engineer",
+  tagline: "Systems that reason, scale, and still feel sharp on the surface.",
   intro:
-    "I design and ship production-minded software across retrieval systems, distributed backend services, and modern web interfaces. My work blends deep ML infrastructure with strong product thinking so the end result is both technically solid and visually refined.",
+    "I work across production AI systems, backend infrastructure, and modern web products. The throughline is simple: build useful software with strong technical foundations, clear visual taste, and zero patience for generic execution.",
   valueProps: [
-    "Build retrieval, agent, and model-serving pipelines with strong observability and measurable business impact.",
-    "Design resilient backend foundations using microservices, caching layers, graph/search databases, and cloud infrastructure.",
-    "Translate complex technical systems into fast, elegant product experiences with Next.js, TypeScript, and thoughtful UX.",
+    "Retrieval systems, agent workflows, and model-serving pipelines built with observability from day one.",
+    "Backend architecture shaped around reliability: APIs, queues, caching, search, graph data, and cloud infrastructure.",
+    "Product interfaces in Next.js and TypeScript that make complex systems feel understandable, fast, and deliberate.",
   ],
   metrics: [
     { value: "55-60%", label: "inference cost reduction delivered in production" },
@@ -107,19 +107,19 @@ export const focusAreas = [
   {
     title: "Production AI Systems",
     description:
-      "I build retrieval, evaluation, and agentic workflows that can operate under real traffic, real latency budgets, and real business constraints.",
+      "Retrieval, evaluation, and agentic workflows designed for latency budgets, feedback loops, and real operating constraints.",
     chips: ["RAG", "LangGraph", "Model serving", "Evaluation", "Observability"],
   },
   {
     title: "Backend and Platform Engineering",
     description:
-      "I enjoy designing the infrastructure behind products: APIs, microservices, caching layers, message flows, and data models that remain dependable as usage grows.",
+      "APIs, microservices, queues, caching layers, and data models designed to stay dependable as usage and complexity both rise.",
     chips: ["FastAPI", "Flask", "Docker", "Kubernetes", "PostgreSQL"],
   },
   {
     title: "Modern Full-Stack Product Work",
     description:
-      "I pair backend depth with product-minded frontend delivery, using Next.js and TypeScript to turn complex systems into experiences that feel intuitive.",
+      "Frontend work with product taste: interfaces that can carry serious technical depth without looking or behaving like internal tools.",
     chips: ["Next.js", "TypeScript", "React", "Tailwind", "Framer Motion"],
   },
 ] as const;

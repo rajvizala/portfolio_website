@@ -7,37 +7,39 @@ import { hero, personal } from "@/lib/data";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden px-4 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8 lg:pb-32 lg:pt-24">
+    <section className="relative overflow-hidden px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8 lg:pb-28 lg:pt-20">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] lg:items-center">
         <div>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-5 inline-flex items-center gap-3 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm text-[var(--foreground)] shadow-[0_18px_48px_-30px_rgb(var(--shadow-color)/0.45)] backdrop-blur"
+            className="mb-6 inline-flex flex-wrap items-center gap-3 border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--foreground)]"
           >
-            <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
-            <span className="font-medium text-[var(--accent)]">{hero.eyebrow}</span>
+            <span className="h-2.5 w-2.5 bg-[var(--accent)]" />
+            <span className="font-semibold text-[var(--accent)]">{hero.eyebrow}</span>
             <span className="hidden text-[var(--muted)] sm:inline">{personal.location}</span>
           </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="max-w-4xl text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl md:text-6xl xl:text-7xl"
-          >
-            {personal.name}
-          </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.14 }}
-            className="mt-5 max-w-4xl text-xl font-semibold leading-tight text-[var(--foreground)]/95 sm:text-2xl lg:text-3xl"
+            transition={{ duration: 0.5, delay: 0.08 }}
+            className="font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--muted)] sm:text-[11px]"
           >
-            {hero.tagline}
+            {personal.name} / available for ambitious AI, backend, and product engineering work
           </motion.p>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.14 }}
+            className="mt-5 max-w-5xl text-[clamp(3.2rem,9vw,7.4rem)] font-semibold uppercase leading-[0.92] tracking-[-0.06em] text-[var(--foreground)]"
+          >
+            <span className="block">Systems that</span>
+            <span className="block text-[var(--accent)]">reason, scale,</span>
+            <span className="block">and feel sharp.</span>
+          </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -52,17 +54,17 @@ export default function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.26 }}
-            className="mt-8 space-y-4"
+            className="mt-10 border-t border-[var(--border)]"
           >
             {hero.valueProps.map((prop, i) => (
               <div
                 key={prop}
-                className="flex gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_20px_60px_-38px_rgb(var(--shadow-color)/0.55)] backdrop-blur"
+                className="grid gap-4 border-b border-[var(--border)] py-5 md:grid-cols-[72px_minmax(0,1fr)]"
               >
-                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,var(--accent),var(--accent-muted))] text-sm font-semibold text-white">
+                <span className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">
                   0{i + 1}
                 </span>
-                <p className="text-sm leading-7 text-[var(--foreground)]/92 sm:text-base">{prop}</p>
+                <p className="max-w-2xl text-sm leading-7 text-[var(--foreground)]/92 sm:text-base">{prop}</p>
               </div>
             ))}
           </motion.div>
@@ -75,14 +77,14 @@ export default function Hero() {
           >
             <Link
               href="/#projects"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-[linear-gradient(135deg,var(--accent),var(--accent-muted))] px-6 py-3 text-sm font-semibold text-white shadow-[0_24px_50px_-24px_rgb(var(--shadow-color)/0.7)] transition hover:translate-y-[-1px]"
+              className="group inline-flex items-center justify-center gap-2 border border-[var(--accent)] bg-[var(--accent)] px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-black transition hover:bg-[var(--accent-muted)]"
             >
-              Explore projects
+              Explore work
               <ArrowRight size={16} className="transition group-hover:translate-x-1" />
             </Link>
             <a
               href={`mailto:${personal.email}`}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-6 py-3 text-sm font-semibold text-[var(--foreground)] backdrop-blur transition hover:border-[var(--accent)]/30 hover:text-[var(--accent)]"
+              className="inline-flex items-center justify-center gap-2 border border-[var(--border)] bg-[var(--surface)] px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--foreground)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <Mail size={16} />
               Contact me
@@ -96,29 +98,31 @@ export default function Hero() {
           transition={{ duration: 0.55, delay: 0.2 }}
           className="relative"
         >
-          <div className="absolute inset-x-10 top-4 -z-10 h-56 rounded-full bg-[radial-gradient(circle,rgba(109,94,252,0.28),transparent_68%)] blur-3xl" />
-          <div className="rounded-[28px] border border-[var(--border)] bg-[var(--surface-strong)] p-6 shadow-[0_32px_120px_-48px_rgb(var(--shadow-color)/0.8)] backdrop-blur sm:p-8">
-            <div className="flex items-start justify-between gap-4">
+          <div className="absolute -right-8 top-10 -z-10 hidden text-[10rem] font-semibold uppercase leading-none tracking-[-0.08em] text-[rgba(255,122,0,0.07)] lg:block">
+            DOSSIER
+          </div>
+          <div className="border border-[var(--border)] bg-[var(--surface-strong)] p-6 sm:p-8">
+            <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
-                  Impact at a glance
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--accent)]">
+                  Current snapshot
                 </p>
-                <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-                  Graduate-level AI experience paired with product-oriented engineering across backend systems and modern interfaces.
+                <p className="mt-3 max-w-sm text-sm leading-7 text-[var(--muted)]">
+                  Graduate-level AI depth, backend engineering instincts, and a product eye that pushes for more than functional output.
                 </p>
               </div>
-              <span className="rounded-full border border-[var(--border)] bg-[var(--background-elevated)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
+              <span className="border border-[var(--accent)] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">
                 Available
               </span>
             </div>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {hero.metrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className="rounded-3xl border border-[var(--border)] bg-[var(--background-elevated)]/88 p-5"
+                  className="border border-[var(--border)] bg-[rgba(255,122,0,0.04)] p-5"
                 >
-                  <p className="text-3xl font-bold tracking-tight text-[var(--foreground)]">
+                  <p className="text-3xl font-semibold tracking-tight text-[var(--foreground)]">
                     {metric.value}
                   </p>
                   <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{metric.label}</p>
@@ -126,28 +130,28 @@ export default function Hero() {
               ))}
             </div>
 
-            <div className="mt-8 rounded-3xl border border-[var(--border)] bg-[linear-gradient(135deg,rgba(109,94,252,0.12),rgba(56,189,248,0.12))] p-5">
-              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
+            <div className="mt-6 border border-[var(--border)] p-5">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--accent)]">
                 Signature stack
               </p>
-              <div className="mt-4 flex flex-wrap gap-2.5">
-                {hero.signatureStack.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-[var(--border)] bg-[var(--background-elevated)]/92 px-3 py-2 text-sm font-medium text-[var(--foreground)]"
-                  >
-                    {item}
-                  </span>
+              <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">
+                {hero.signatureStack.map((item, index) => (
+                  <div key={item} className="flex items-center gap-3 text-sm text-[var(--foreground)]">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{item}</span>
+                  </div>
                 ))}
               </div>
             </div>
 
-            <div className="mt-6 rounded-3xl border border-[var(--ring)] bg-[var(--background-elevated)]/88 p-5">
-              <p className="text-sm font-semibold text-[var(--foreground)]">
-                Currently optimizing for
+            <div className="mt-6 border border-[var(--border)] p-5">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--accent)]">
+                Current aim
               </p>
-              <p className="mt-2 text-sm leading-7 text-[var(--muted)]">
-                Product-quality AI experiences, dependable platform architecture, and web interfaces that still feel strong on mobile while becoming far more compelling on desktop.
+              <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+                Building products where serious engineering does not excuse forgettable design, and strong design does not hide weak systems.
               </p>
             </div>
           </div>

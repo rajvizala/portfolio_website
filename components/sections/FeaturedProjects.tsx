@@ -11,62 +11,67 @@ export default function FeaturedProjects() {
 
   return (
     <section id="projects" className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-12 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
+      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[200px_minmax(0,1fr)]">
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            className="border border-[var(--border)] bg-[var(--surface)] p-5"
           >
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
-              Selected work
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--accent)]">
+              [02]
             </p>
-            <h2 className="mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl md:text-4xl">
-              A mix of shipped systems and ambitious next builds that raise the ceiling of the portfolio.
+            <h2 className="mt-4 text-2xl font-semibold uppercase tracking-[-0.04em] text-[var(--foreground)]">
+              Selected work
             </h2>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-[var(--muted)] sm:text-base">
-              The strongest portfolio does not just show what has already been built. It also shows the
-              direction of taste, engineering ambition, and product depth. These projects do both.
+            <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+              Shipped builds and the future-facing concepts worth building next.
             </p>
           </motion.div>
+        </div>
 
+        <div>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.08 }}
-            className="rounded-[28px] border border-[var(--border)] bg-[linear-gradient(135deg,rgba(109,94,252,0.12),rgba(56,189,248,0.12))] p-6 backdrop-blur"
+            className="mb-10 border border-[var(--border)] bg-[rgba(255,122,0,0.04)] p-6"
           >
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
-              Portfolio direction
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--accent)]">
+              Direction
             </p>
-            <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-              Focused on AI infrastructure, full-stack product engineering, and backend systems with
-              clear business impact.
+            <p className="mt-3 max-w-3xl text-sm leading-8 text-[var(--muted)] sm:text-base">
+              The goal here is not to dump cards into a grid. It is to show a point of view: AI
+              systems with production rigor, backend engineering with depth, and interfaces that
+              look considered instead of copied.
             </p>
           </motion.div>
-        </div>
 
-        <div className="grid gap-6 xl:grid-cols-3">
-          {featured.map((project, i) => (
-            <ProjectCard key={project.id} project={project} featured index={i} />
-          ))}
-        </div>
+          <div className="grid gap-6 xl:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)] xl:grid-rows-2">
+            {featured.map((project, i) => (
+              <div key={project.id} className={i === 0 ? "xl:row-span-2" : ""}>
+                <ProjectCard project={project} featured={i === 0} index={i} />
+              </div>
+            ))}
+          </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="mt-10 flex justify-center lg:justify-start"
-        >
-          <Link
-            href="/projects"
-            className="group inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--foreground)] shadow-[0_20px_50px_-30px_rgb(var(--shadow-color)/0.55)] backdrop-blur transition hover:border-[var(--accent)]/30 hover:text-[var(--accent)]"
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="mt-10 flex justify-start"
           >
-            View the full project collection
-            <ArrowRight size={18} className="transition group-hover:translate-x-1" />
-          </Link>
-        </motion.div>
+            <Link
+              href="/projects"
+              className="group inline-flex items-center gap-2 border border-[var(--accent)] px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--foreground)] transition hover:bg-[var(--accent)] hover:text-black"
+            >
+              Open full project archive
+              <ArrowRight size={18} className="transition group-hover:translate-x-1" />
+            </Link>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

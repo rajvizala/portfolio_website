@@ -28,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={plusJakarta.variable}>
       <body className="min-h-screen font-sans antialiased">
-        <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(circle_at_top,rgba(109,94,252,0.16),transparent_55%)]" />
+        <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(circle_at_top,rgba(255,122,0,0.18),transparent_56%)]" />
         <Header />
         <main className="relative overflow-x-clip">{children}</main>
         <Footer />

@@ -3,47 +3,30 @@
 @tailwind utilities;
 
 :root {
-  --background: #f4f7ff;
-  --background-elevated: #ffffff;
-  --foreground: #0f172a;
-  --accent: #6d5efc;
-  --accent-muted: #3b82f6;
-  --secondary-accent: #ec4899;
-  --muted: #52607a;
-  --border: rgba(148, 163, 184, 0.24);
-  --surface: rgba(255, 255, 255, 0.72);
-  --surface-strong: rgba(255, 255, 255, 0.92);
-  --ring: rgba(109, 94, 252, 0.22);
-  --shadow-color: 15 23 42;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #071120;
-    --background-elevated: #0c1729;
-    --foreground: #edf2ff;
-    --accent: #8b7cff;
-    --accent-muted: #38bdf8;
-    --secondary-accent: #f472b6;
-    --muted: #9fb0cc;
-    --border: rgba(148, 163, 184, 0.18);
-    --surface: rgba(12, 23, 41, 0.72);
-    --surface-strong: rgba(12, 23, 41, 0.9);
-    --ring: rgba(139, 124, 255, 0.26);
-    --shadow-color: 2 8 23;
-  }
+  --background: #040404;
+  --background-elevated: #0c0c0c;
+  --foreground: #f4e7d8;
+  --accent: #ff7a00;
+  --accent-muted: #ffb063;
+  --secondary-accent: #ffcf9f;
+  --muted: #b7a694;
+  --border: rgba(255, 122, 0, 0.18);
+  --surface: rgba(12, 12, 12, 0.88);
+  --surface-strong: rgba(16, 16, 16, 0.96);
+  --ring: rgba(255, 122, 0, 0.28);
+  --shadow-color: 0 0 0;
 }
 
 body {
   color: var(--foreground);
   background:
-    radial-gradient(circle at top left, rgba(109, 94, 252, 0.2), transparent 32%),
-    radial-gradient(circle at top right, rgba(56, 189, 248, 0.18), transparent 28%),
-    radial-gradient(circle at 50% 20%, rgba(236, 72, 153, 0.1), transparent 24%),
-    linear-gradient(180deg, var(--background) 0%, color-mix(in srgb, var(--background) 86%, #ffffff 14%) 100%);
+    radial-gradient(circle at top right, rgba(255, 122, 0, 0.18), transparent 24%),
+    radial-gradient(circle at 12% 24%, rgba(255, 122, 0, 0.08), transparent 18%),
+    linear-gradient(180deg, #070707 0%, #040404 54%, #090603 100%);
   min-height: 100vh;
   position: relative;
   isolation: isolate;
+  font-feature-settings: "ss01" 1, "cv02" 1;
 }
 
 body::before {
@@ -53,23 +36,29 @@ body::before {
   z-index: -2;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.34), transparent 92%);
+    linear-gradient(90deg, rgba(255, 122, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(255, 122, 0, 0.05) 1px, transparent 1px);
+  background-size: 112px 112px, 112px 112px;
+  opacity: 0.42;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 96%);
 }
 
 body::after {
   content: "";
   position: fixed;
-  inset: auto auto -180px -160px;
-  width: 460px;
-  height: 460px;
+  inset: 0;
   z-index: -1;
-  border-radius: 9999px;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(109, 94, 252, 0.22) 0%, transparent 68%);
-  filter: blur(36px);
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(255, 122, 0, 0.035) 100%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 46px,
+      rgba(255, 255, 255, 0.018) 47px,
+      transparent 48px
+    );
+  opacity: 0.52;
 }
 
 * {
@@ -83,7 +72,8 @@ html {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  background: rgba(255, 122, 0, 0.24);
+  color: var(--foreground);
 }
 
 a,
