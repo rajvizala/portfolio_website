@@ -1,9 +1,9 @@
 import Hero from "@/components/sections/Hero";
 import FeaturedProjects from "@/components/sections/FeaturedProjects";
 import Experience from "@/components/sections/Experience";
+import Skills from "@/components/sections/Skills";
 import Education from "@/components/sections/Education";
 import ProofOfWork from "@/components/sections/ProofOfWork";
-import Skills from "@/components/sections/Skills";
 import Contact from "@/components/sections/Contact";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import Marquee from "@/components/ui/Marquee";
@@ -21,8 +21,8 @@ export default function Home() {
       </div>
       <FeaturedProjects />
       <Experience />
-      <Education />
       <Skills />
+      <Education />
       <ProofOfWork />
       <Contact />
       <ScrollToTop />

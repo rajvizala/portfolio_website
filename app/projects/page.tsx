@@ -90,7 +90,7 @@ export default function ProjectsPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="group border-b border-[var(--gray-800)]"
+              className="group relative border-b border-[var(--gray-800)]"
             >
               <div className="absolute inset-0 -z-10 bg-[var(--green)] opacity-0 transition-opacity duration-300 group-hover:opacity-[0.03]" />
 
