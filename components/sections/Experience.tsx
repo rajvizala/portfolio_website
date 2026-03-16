@@ -30,8 +30,8 @@ export default function Experience() {
               <span className="text-gradient">shipped impact</span>
             </h2>
             <p className="text-[var(--foreground-secondary)]">
-              From AI engineering at scale to research on generative models --
-              building production systems that matter.
+              From AI engineering at scale to research on generative
+              models &mdash; building production systems that matter.
             </p>
           </motion.div>
 

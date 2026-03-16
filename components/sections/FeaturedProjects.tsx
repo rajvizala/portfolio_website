@@ -32,8 +32,8 @@ export default function FeaturedProjects() {
             Featured Projects
           </h2>
           <p className="max-w-2xl text-[var(--foreground-secondary)]">
-            Production systems and intelligent applications -- from RAG pipelines
-            to distributed training frameworks.
+            Production systems and intelligent applications &mdash; from RAG
+            pipelines to distributed training frameworks.
           </p>
         </motion.div>
 

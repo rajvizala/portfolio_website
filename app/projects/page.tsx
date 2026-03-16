@@ -50,7 +50,7 @@ export default function ProjectsPage() {
             All Projects
           </h1>
           <p className="max-w-2xl text-[var(--foreground-secondary)]">
-            Systems and applications I have built and am building -- from
+            Systems and applications I have built and am building &mdash; from
             production RAG pipelines to distributed training infrastructure.
           </p>
         </motion.div>

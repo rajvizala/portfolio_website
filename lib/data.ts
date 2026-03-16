@@ -11,7 +11,7 @@ export const hero = {
   tagline: "AI Engineer & Full-Stack Developer",
   subtitle: "Building intelligent systems that scale.",
   description:
-    "I design and ship production-grade AI pipelines, distributed backends, and full-stack applications. From RAG systems serving thousands of users to real-time ML infrastructure -- I turn complex ideas into reliable, high-performance software.",
+    "I design and ship production-grade AI pipelines, distributed backends, and full-stack applications. From RAG systems serving thousands of users to real-time ML infrastructure, I turn complex ideas into reliable, high-performance software.",
   stats: [
     { label: "Years of Experience", value: "3+" },
     { label: "Production Systems", value: "10+" },
