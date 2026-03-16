@@ -1,83 +1,126 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { personal } from "@/lib/data";
 
-export default function Header() {
-  const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
+const navLinks = [
+  { href: "/#projects", label: "Projects" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#contact", label: "Contact" },
+];
 
-  const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/#projects", label: "Projects" },
-    { href: "/#experience", label: "Experience" },
-    { href: "/#education", label: "Education" },
-    { href: "/#skills", label: "Skills" },
-    { href: "/#contact", label: "Contact" },
-    { href: "/projects", label: "All Projects" },
-  ];
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const fn = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", fn, { passive: true });
+    return () => window.removeEventListener("scroll", fn);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="text-lg font-semibold tracking-tight text-[var(--foreground)] transition hover:text-[var(--accent)] sm:text-xl"
-        >
-          {personal.name.split(" ")[0]}
+    <header
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-md"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-12">
+        {/* Logo */}
+        <Link href="/" className="group flex items-center gap-3">
+          <span className="text-base font-black tracking-tight text-[var(--fg)] transition-colors group-hover:text-[var(--orange)]">
+            {personal.name
+              .split(" ")
+              .map((n) => n[0])
+              .join("")}
+          </span>
+          <span className="hidden text-xs text-[var(--fg-2)] group-hover:text-[var(--fg)] transition-colors sm:block label">
+            {personal.name}
+          </span>
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-6 md:flex lg:gap-8">
-          {navLinks.map((link) => {
-            const isActive =
-              (link.href === "/" && pathname === "/") ||
-              (link.href === "/projects" && pathname === "/projects");
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-sm transition hover:text-[var(--accent)] ${
-                  isActive ? "text-[var(--accent)]" : "text-[var(--muted)]"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+        <nav className="hidden items-center gap-8 md:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="label text-[var(--fg-2)] transition-colors hover:text-[var(--fg)]"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <a
+            href={`mailto:${personal.email}`}
+            className="label text-[var(--orange)] transition-opacity hover:opacity-70"
+          >
+            Hire Me →
+          </a>
         </nav>
 
-        {/* Mobile menu button */}
+        {/* Mobile button */}
         <button
           type="button"
-          aria-label="Toggle menu"
-          className="rounded p-2 text-[var(--foreground)] md:hidden"
-          onClick={() => setMobileOpen((o) => !o)}
+          aria-label="Toggle navigation"
+          className="rounded p-1 text-[var(--fg-2)] transition-colors hover:text-[var(--fg)] md:hidden"
+          onClick={() => setOpen((v) => !v)}
         >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
-      {/* Mobile nav dropdown */}
-      {mobileOpen && (
-        <nav className="absolute left-0 right-0 top-full border-b border-[var(--border)] bg-[var(--background)] px-4 py-4 md:hidden">
-          <div className="flex flex-col gap-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-[var(--foreground)] hover:text-[var(--accent)]"
-                onClick={() => setMobileOpen(false)}
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22 }}
+            className="overflow-hidden border-b border-[var(--border)] bg-[var(--bg)] md:hidden"
+          >
+            <ul className="px-5 pb-6 pt-2">
+              {navLinks.map((link, i) => (
+                <motion.li
+                  key={link.href}
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.06 }}
+                >
+                  <Link
+                    href={link.href}
+                    className="flex items-center justify-between border-b border-[var(--border)] py-4 label text-[var(--fg-2)] hover:text-[var(--orange)] transition-colors"
+                    onClick={() => setOpen(false)}
+                  >
+                    {link.label}
+                    <span className="text-[var(--fg-3)]">→</span>
+                  </Link>
+                </motion.li>
+              ))}
+              <motion.li
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: navLinks.length * 0.06 }}
+                className="pt-5"
               >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </nav>
-      )}
+                <a
+                  href={`mailto:${personal.email}`}
+                  className="label text-[var(--orange)]"
+                  onClick={() => setOpen(false)}
+                >
+                  Hire Me →
+                </a>
+              </motion.li>
+            </ul>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

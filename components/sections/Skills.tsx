@@ -3,42 +3,122 @@
 import { motion } from "framer-motion";
 import { skillCategories } from "@/lib/data";
 
+const row1 = [
+  "Python",
+  "TypeScript",
+  "Go",
+  "Rust",
+  "C++",
+  "Java",
+  "SQL",
+  "LangChain",
+  "LangGraph",
+  "PyTorch",
+  "Hugging Face",
+  "FAISS",
+  "vLLM",
+];
+
+const row2 = [
+  "FastAPI",
+  "Django",
+  "Flask",
+  "Apache Kafka",
+  "Docker",
+  "Kubernetes",
+  "AWS",
+  "PostgreSQL",
+  "MongoDB",
+  "Neo4j",
+  "Elasticsearch",
+  "Redis",
+  "LangFuse",
+  "Grafana",
+  "Prometheus",
+];
+
+function MarqueeRow({
+  items,
+  direction,
+}: {
+  items: string[];
+  direction: "left" | "right";
+}) {
+  const doubled = [...items, ...items];
+  return (
+    <div className="overflow-hidden py-2">
+      <div
+        className={`flex gap-0 whitespace-nowrap ${
+          direction === "left" ? "marquee-left" : "marquee-right"
+        }`}
+      >
+        {doubled.map((item, i) => (
+          <span
+            key={i}
+            className="label inline-flex shrink-0 items-center text-[var(--fg-2)]"
+          >
+            <span className="px-5 transition-colors hover:text-[var(--orange)]">
+              {item}
+            </span>
+            <span className="text-[var(--border)]">·</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Skills() {
   return (
-    <section id="skills" className="scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div className="mx-auto max-w-6xl">
+    <section id="skills" className="scroll-mt-20 py-24">
+      {/* Header inside padded container */}
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-12"
+          transition={{ duration: 0.4 }}
+          className="mb-14 border-b border-[var(--border)] pb-6"
         >
-          <h2 className="mb-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl md:text-4xl">
+          <span className="label mb-2 block text-[var(--fg-2)]">Toolkit</span>
+          <h2 className="text-3xl font-extrabold tracking-tight text-[var(--fg)] sm:text-4xl lg:text-5xl">
             Skills
           </h2>
-          <p className="max-w-2xl text-[var(--muted)]">
-            Technologies I use to build scalable, production-ready systems.
-          </p>
         </motion.div>
+      </div>
 
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {skillCategories.map((category, i) => (
+      {/* Full-width marquees */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="mb-16 space-y-1 border-t border-b border-[var(--border)] py-5"
+      >
+        <MarqueeRow items={row1} direction="left" />
+        <MarqueeRow items={row2} direction="right" />
+      </motion.div>
+
+      {/* Detailed category grid */}
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {skillCategories.map((cat, i) => (
             <motion.div
-              key={category.name}
-              initial={{ opacity: 0, y: 16 }}
+              key={cat.name}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-              className="rounded-xl border border-[var(--border)] p-6 transition hover:border-[var(--accent)]/30"
+              transition={{ duration: 0.35, delay: i * 0.06 }}
+              className="border border-[var(--border)] p-5 transition-colors hover:border-[var(--orange)]/30"
             >
-              <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-[var(--accent)]">
-                {category.name}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill) => (
+              <span className="label mb-3 block text-[var(--orange)]">
+                {cat.name}
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {cat.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-md bg-[var(--border)]/80 px-3 py-1.5 text-sm text-[var(--foreground)]"
+                    className="mono rounded bg-[var(--border)] px-2 py-1 text-[0.68rem] text-[var(--fg-2)]"
                   >
                     {skill}
                   </span>

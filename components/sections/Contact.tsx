@@ -1,60 +1,99 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, Phone } from "lucide-react";
+import { Github, Linkedin, Phone } from "lucide-react";
 import { personal } from "@/lib/data";
 
 export default function Contact() {
   return (
-    <section id="contact" className="scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div className="mx-auto max-w-2xl">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="rounded-2xl border border-[var(--border)] bg-[var(--accent)]/5 p-8 text-center sm:p-12"
-        >
-          <h2 className="mb-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
-            Get in touch
-          </h2>
-          <p className="mb-8 text-[var(--muted)]">
-            I am open to opportunities and collaborations. Reach out to discuss your next project.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-6">
+    <section id="contact" className="scroll-mt-20 px-5 py-24 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-7xl">
+        <div className="border-t border-[var(--border)] pt-16">
+          {/* Label */}
+          <motion.span
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.3 }}
+            className="label mb-8 block text-[var(--fg-2)]"
+          >
+            Contact
+          </motion.span>
+
+          {/* Display heading */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-14"
+          >
+            <h2 className="text-display text-[var(--fg)]">
+              {"LET'S"}
+            </h2>
+            <h2 className="text-display">
+              <span className="text-[var(--orange)]">WORK</span>
+            </h2>
+            <h2 className="text-display">
+              <span className="text-[var(--fg)]">TOGETHER</span>
+              <span className="text-[var(--fg-2)]">.</span>
+            </h2>
+          </motion.div>
+
+          {/* Email row */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.1 }}
+            className="mb-12 border-t border-b border-[var(--border)] py-7"
+          >
             <a
               href={`mailto:${personal.email}`}
-              className="flex items-center gap-2 text-[var(--foreground)] transition hover:text-[var(--accent)]"
+              className="group flex items-center justify-between text-lg font-bold text-[var(--fg)] transition-colors hover:text-[var(--orange)] sm:text-2xl lg:text-3xl"
             >
-              <Mail size={20} />
-              <span className="text-sm sm:text-base">Email</span>
+              {personal.email}
+              <span className="transition-transform group-hover:translate-x-2">
+                →
+              </span>
+            </a>
+          </motion.div>
+
+          {/* Social links */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.2 }}
+            className="flex flex-wrap gap-8"
+          >
+            <a
+              href={personal.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-2 label text-[var(--fg-2)] transition-colors hover:text-[var(--fg)]"
+            >
+              <Github size={14} />
+              GitHub
             </a>
             <a
               href={personal.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-[var(--foreground)] transition hover:text-[var(--accent)]"
+              className="group flex items-center gap-2 label text-[var(--fg-2)] transition-colors hover:text-[var(--fg)]"
             >
-              <Linkedin size={20} />
-              <span className="text-sm sm:text-base">LinkedIn</span>
-            </a>
-            <a
-              href={personal.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-[var(--foreground)] transition hover:text-[var(--accent)]"
-            >
-              <Github size={20} />
-              <span className="text-sm sm:text-base">GitHub</span>
+              <Linkedin size={14} />
+              LinkedIn
             </a>
             <a
               href={`tel:${personal.phone}`}
-              className="flex items-center gap-2 text-[var(--foreground)] transition hover:text-[var(--accent)]"
+              className="group flex items-center gap-2 label text-[var(--fg-2)] transition-colors hover:text-[var(--fg)]"
             >
-              <Phone size={20} />
-              <span className="text-sm sm:text-base">Phone</span>
+              <Phone size={14} />
+              {personal.phone}
             </a>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
