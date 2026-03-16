@@ -10,13 +10,13 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Rajvi Zala | Full-Stack Developer & AI Engineer",
+  title: "Rajvi Zala | AI Engineer and Full-Stack Software Engineer",
   description:
-    "Full-Stack Developer & AI Engineer building scalable systems and intelligent applications. Specializing in Distributed Systems, RAG Pipelines, and Production ML.",
+    "AI Engineer and Full-Stack Software Engineer building product-quality AI systems, scalable backend services, and visually polished web experiences.",
   openGraph: {
-    title: "Rajvi Zala | Full-Stack Developer & AI Engineer",
+    title: "Rajvi Zala | AI Engineer and Full-Stack Software Engineer",
     description:
-      "Full-Stack Developer & AI Engineer building scalable systems and intelligent applications.",
+      "AI Engineer and Full-Stack Software Engineer building product-quality AI systems and scalable backend platforms.",
   },
 };
 
@@ -28,8 +28,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={plusJakarta.variable}>
       <body className="min-h-screen font-sans antialiased">
+        <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(circle_at_top,rgba(109,94,252,0.16),transparent_55%)]" />
         <Header />
-        <main>{children}</main>
+        <main className="relative overflow-x-clip">{children}</main>
         <Footer />
       </body>
     </html>

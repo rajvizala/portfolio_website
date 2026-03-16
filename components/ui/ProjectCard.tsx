@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import type { projects } from "@/lib/data";
 
 type Project = (typeof projects)[number];
@@ -23,42 +24,83 @@ export default function ProjectCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.1 }}
-      className={`group rounded-xl border border-[var(--border)] bg-[var(--background)] p-6 transition hover:border-[var(--accent)]/40 hover:shadow-lg ${
-        featured ? "md:p-8" : "md:p-6"
+      className={`group flex h-full flex-col rounded-[28px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[0_24px_90px_-44px_rgb(var(--shadow-color)/0.7)] backdrop-blur transition hover:border-[var(--ring)] hover:translate-y-[-3px] ${
+        featured ? "md:p-8" : "md:p-7"
       }`}
     >
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        <h3 className="text-lg font-semibold text-[var(--foreground)] sm:text-xl">
-          {project.title}
-        </h3>
-        <span className="text-sm text-[var(--accent)]">{project.subtitle}</span>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] ${
+              project.status === "Built"
+                ? "bg-[var(--accent)]/12 text-[var(--accent)]"
+                : "bg-[var(--accent-muted)]/12 text-[var(--accent-muted)]"
+            }`}
+          >
+            {project.status}
+          </span>
+          <span className="rounded-full border border-[var(--border)] px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-[var(--muted)]">
+            {project.category}
+          </span>
+        </div>
+        <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--muted)]">
+          {project.year}
+        </span>
       </div>
+
+      <div className="mb-4 flex items-start justify-between gap-3">
+        <div>
+          <p className="text-sm font-medium text-[var(--accent)]">{project.subtitle}</p>
+          <h3 className="mt-2 text-xl font-semibold tracking-tight text-[var(--foreground)] sm:text-2xl">
+          {project.title}
+          </h3>
+        </div>
+        {project.link && (
+          <span className="rounded-full border border-[var(--border)] p-2 text-[var(--muted)] transition group-hover:text-[var(--accent)]">
+            <ArrowUpRight size={16} />
+          </span>
+        )}
+      </div>
+
       <p
-        className={`mb-4 text-[var(--muted)] ${
-          featured ? "text-base sm:text-lg" : "text-sm sm:text-base"
+        className={`text-[var(--muted)] ${
+          featured ? "text-base leading-8 sm:text-lg" : "text-sm leading-7 sm:text-base"
         }`}
       >
         {project.description}
       </p>
+
       {project.highlights && project.highlights.length > 0 && (
-        <ul className="mb-4 space-y-1 text-sm text-[var(--foreground)]/90">
-          {project.highlights.slice(0, featured ? 2 : 1).map((h, i) => (
-            <li key={i} className="flex gap-2">
-              <span className="text-[var(--accent)]">-</span>
-              {h}
+        <ul className="mt-6 space-y-3 text-sm text-[var(--foreground)]/92">
+          {project.highlights.slice(0, featured ? 3 : 2).map((h) => (
+            <li key={h} className="flex gap-3">
+              <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[linear-gradient(135deg,var(--accent),var(--accent-muted))]" />
+              <span className="leading-7">{h}</span>
             </li>
           ))}
         </ul>
       )}
-      <div className="flex flex-wrap gap-2">
+
+      <div className="mt-6 flex flex-wrap gap-2.5">
         {project.tech.map((t) => (
           <span
             key={t}
-            className="rounded-md bg-[var(--accent)]/10 px-2.5 py-1 text-xs font-medium text-[var(--accent)]"
+            className="rounded-full border border-[var(--border)] bg-[var(--background-elevated)]/88 px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--foreground)]"
           >
             {t}
           </span>
         ))}
+      </div>
+
+      <div className="mt-8 flex items-center justify-between gap-4 border-t border-[var(--border)] pt-5 text-sm">
+        <span className="font-medium text-[var(--muted)]">
+          {project.status === "Built"
+            ? "Shipped as a hands-on portfolio build"
+            : "Intentional roadmap project for the next build cycle"}
+        </span>
+        <span className="font-semibold text-[var(--accent)]">
+          {project.link ? "View project" : project.status === "Built" ? "Case study" : "Planned build"}
+        </span>
       </div>
     </motion.article>
   );

@@ -38,40 +38,54 @@ export default function ProofOfWork() {
   const list = prs ? prs[tab] : [];
 
   return (
-    <section className="scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div className="mx-auto max-w-4xl">
+    <section id="proof-of-work" className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div className="mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-12"
+          className="mb-12 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end"
         >
-          <h2 className="mb-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl md:text-4xl">
-            Proof of Work
-          </h2>
-          <p className="max-w-2xl text-[var(--muted)]">
-            Open source contributions and merged pull requests.
-          </p>
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
+              Proof of work
+            </p>
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl md:text-4xl">
+              Live GitHub contribution data to complement the portfolio narrative.
+            </h2>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-[var(--muted)] sm:text-base">
+              This section pulls in GitHub pull request activity so the website reflects not only
+              selected portfolio work, but also ongoing contribution patterns.
+            </p>
+          </div>
+          <div className="rounded-[28px] border border-[var(--border)] bg-[var(--surface)] p-6 backdrop-blur">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
+              Data source
+            </p>
+            <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+              GitHub API-backed pull request history grouped by merged, open, and closed states.
+            </p>
+          </div>
         </motion.div>
 
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--background)]">
-          <div className="flex border-b border-[var(--border)]">
+        <div className="overflow-hidden rounded-[32px] border border-[var(--border)] bg-[var(--surface)] shadow-[0_24px_90px_-42px_rgb(var(--shadow-color)/0.6)] backdrop-blur">
+          <div className="flex flex-wrap gap-2 border-b border-[var(--border)] p-3">
             {tabs.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
-                className={`flex-1 px-4 py-3 text-sm font-medium transition sm:px-6 ${
+                className={`rounded-full px-4 py-3 text-sm font-semibold transition sm:px-6 ${
                   tab === t.id
-                    ? "border-b-2 border-[var(--accent)] text-[var(--accent)]"
-                    : "text-[var(--muted)] hover:text-[var(--foreground)]"
+                    ? "bg-[linear-gradient(135deg,var(--accent),var(--accent-muted))] text-white"
+                    : "text-[var(--muted)] hover:bg-[var(--background-elevated)] hover:text-[var(--foreground)]"
                 }`}
               >
                 {t.label}
               </button>
             ))}
           </div>
-          <div className="min-h-[200px] p-4 sm:p-6">
+          <div className="min-h-[220px] p-4 sm:p-6">
             {loading ? (
               <div className="flex items-center justify-center py-12">
                 <Loader2 size={32} className="animate-spin text-[var(--accent)]" />
@@ -88,21 +102,23 @@ export default function ProofOfWork() {
                       href={pr.html_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-start justify-between gap-4 text-sm"
+                      className="group flex items-start justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--background-elevated)]/78 p-4 text-sm transition hover:border-[var(--ring)]"
                     >
-                      <span className="text-[var(--foreground)] group-hover:text-[var(--accent)]">
-                        {pr.title}
-                      </span>
+                      <div>
+                        <span className="text-[var(--foreground)] group-hover:text-[var(--accent)]">
+                          {pr.title}
+                        </span>
+                        {pr.repo && (
+                          <span className="mt-2 block text-xs font-medium uppercase tracking-[0.18em] text-[var(--muted)]">
+                            {pr.repo}
+                          </span>
+                        )}
+                      </div>
                       <ExternalLink
                         size={16}
-                        className="shrink-0 text-[var(--muted)] group-hover:text-[var(--accent)]"
+                        className="mt-1 shrink-0 text-[var(--muted)] group-hover:text-[var(--accent)]"
                       />
                     </a>
-                    {pr.repo && (
-                      <span className="mt-1 block text-xs text-[var(--muted)]">
-                        {pr.repo}
-                      </span>
-                    )}
                   </li>
                 ))}
               </ul>

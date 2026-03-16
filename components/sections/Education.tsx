@@ -5,23 +5,27 @@ import { education } from "@/lib/data";
 
 export default function Education() {
   return (
-    <section id="education" className="scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div className="mx-auto max-w-4xl">
+    <section id="education" className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div className="mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mb-12"
         >
-          <h2 className="mb-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl md:text-4xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
+            Education
+          </p>
+          <h2 className="mt-3 mb-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl md:text-4xl">
             Education
           </h2>
-          <p className="max-w-2xl text-[var(--muted)]">
-            Academic background in AI, distributed systems, and computer engineering.
+          <p className="max-w-3xl text-sm leading-7 text-[var(--muted)] sm:text-base">
+            Academic grounding in artificial intelligence, distributed systems, and software engineering,
+            paired with strong performance and consistent technical rigor.
           </p>
         </motion.div>
 
-        <div className="space-y-8 md:space-y-10">
+        <div className="grid gap-6 lg:grid-cols-2">
           {education.map((edu, i) => (
             <motion.article
               key={edu.institution}
@@ -29,18 +33,22 @@ export default function Education() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.08 }}
-              className="flex flex-col gap-2 border-b border-[var(--border)] pb-8 last:border-0 md:flex-row md:items-start md:justify-between"
+              className="rounded-[30px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[0_24px_80px_-42px_rgb(var(--shadow-color)/0.58)] backdrop-blur sm:p-8"
             >
-              <div>
-                <h3 className="text-lg font-semibold text-[var(--foreground)]">
+              <div className="flex h-full flex-col justify-between gap-5">
+                <div>
+                  <span className="inline-flex rounded-full border border-[var(--border)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
+                    {edu.date}
+                  </span>
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold text-[var(--foreground)]">
                   {edu.institution}
-                </h3>
-                <p className="text-[var(--accent)]">{edu.degree}</p>
-                <p className="mt-1 text-sm text-[var(--muted)]">{edu.notes}</p>
+                  </h3>
+                  <p className="mt-3 text-base font-medium text-[var(--accent)]">{edu.degree}</p>
+                  <p className="mt-4 text-sm leading-7 text-[var(--muted)] sm:text-base">{edu.notes}</p>
+                </div>
               </div>
-              <span className="text-sm text-[var(--muted)] md:text-right">
-                {edu.date}
-              </span>
             </motion.article>
           ))}
         </div>
