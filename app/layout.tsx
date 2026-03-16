@@ -1,22 +1,27 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-inter",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
 });
 
 export const metadata: Metadata = {
-  title: "Rajvi Zala | Full-Stack Developer & AI Engineer",
+  title: "Rajvi Zala | AI Engineer & Full-Stack Developer",
   description:
-    "Full-Stack Developer & AI Engineer building scalable systems and intelligent applications. Specializing in Distributed Systems, RAG Pipelines, and Production ML.",
+    "AI Engineer & Full-Stack Developer building production-grade AI pipelines, distributed backends, and scalable full-stack applications. Specializing in RAG systems, ML infrastructure, and distributed systems.",
   openGraph: {
-    title: "Rajvi Zala | Full-Stack Developer & AI Engineer",
+    title: "Rajvi Zala | AI Engineer & Full-Stack Developer",
     description:
-      "Full-Stack Developer & AI Engineer building scalable systems and intelligent applications.",
+      "AI Engineer & Full-Stack Developer building intelligent systems that scale.",
   },
 };
 
@@ -26,8 +31,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={plusJakarta.variable}>
-      <body className="min-h-screen font-sans antialiased">
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <Header />
         <main>{children}</main>
         <Footer />

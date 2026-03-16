@@ -7,26 +7,37 @@ import { projects } from "@/lib/data";
 import ProjectCard from "@/components/ui/ProjectCard";
 
 export default function FeaturedProjects() {
-  const featured = projects.slice(0, 2);
+  const featured = projects.filter((p) => p.featured);
 
   return (
-    <section id="projects" className="scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div className="mx-auto max-w-6xl">
+    <section
+      id="projects"
+      className="relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
+    >
+      <div className="pointer-events-none absolute inset-0 dot-background" />
+      <div className="relative mx-auto max-w-7xl">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-12"
+          className="mb-14"
         >
-          <h2 className="mb-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl md:text-4xl">
+          <div className="mb-4 flex items-center gap-3">
+            <div className="h-px flex-1 max-w-[40px] bg-gradient-to-r from-indigo-500 to-transparent" />
+            <span className="font-mono text-sm text-[var(--accent)]">
+              {"// featured work"}
+            </span>
+          </div>
+          <h2 className="mb-3 text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl lg:text-5xl">
             Featured Projects
           </h2>
-          <p className="max-w-2xl text-[var(--muted)]">
-            Production systems and intelligent applications I have built end-to-end.
+          <p className="max-w-2xl text-[var(--foreground-secondary)]">
+            Production systems and intelligent applications -- from RAG pipelines
+            to distributed training frameworks.
           </p>
         </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-5 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
           {featured.map((project, i) => (
             <ProjectCard
               key={project.id}
@@ -41,16 +52,16 @@ export default function FeaturedProjects() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="mt-10 flex justify-center md:justify-start"
+          className="mt-12 flex justify-center"
         >
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 text-[var(--accent)] transition hover:text-[var(--accent-muted)]"
+            className="group inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--card)] px-6 py-3 text-sm font-medium text-[var(--foreground-secondary)] transition-all hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
           >
-            View all projects
+            View All Projects
             <ArrowRight
-              size={18}
-              className="transition group-hover:translate-x-1"
+              size={16}
+              className="transition-transform group-hover:translate-x-1"
             />
           </Link>
         </motion.div>

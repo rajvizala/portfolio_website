@@ -6,26 +6,44 @@ import ExperienceCard from "@/components/ui/ExperienceCard";
 
 export default function Experience() {
   return (
-    <section id="experience" className="scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div className="mx-auto max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-12"
-        >
-          <h2 className="mb-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl md:text-4xl">
-            Experience
-          </h2>
-          <p className="max-w-2xl text-[var(--muted)]">
-            Roles where I have shipped production systems and scaled impact.
-          </p>
-        </motion.div>
+    <section
+      id="experience"
+      className="relative scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-20">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="lg:sticky lg:top-24 lg:self-start"
+          >
+            <div className="mb-4 flex items-center gap-3">
+              <div className="h-px flex-1 max-w-[40px] bg-gradient-to-r from-indigo-500 to-transparent" />
+            <span className="font-mono text-sm text-[var(--accent)]">
+                {"// experience"}
+            </span>
+            </div>
+            <h2 className="mb-3 text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
+              Where I have
+              <br />
+              <span className="text-gradient">shipped impact</span>
+            </h2>
+            <p className="text-[var(--foreground-secondary)]">
+              From AI engineering at scale to research on generative models --
+              building production systems that matter.
+            </p>
+          </motion.div>
 
-        <div className="divide-y-0">
-          {experiences.map((exp, i) => (
-            <ExperienceCard key={`${exp.company}-${exp.role}-${exp.dateRange}`} experience={exp} index={i} />
-          ))}
+          <div>
+            {experiences.map((exp, i) => (
+              <ExperienceCard
+                key={`${exp.company}-${exp.role}`}
+                experience={exp}
+                index={i}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

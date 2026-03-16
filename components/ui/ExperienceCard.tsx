@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin } from "lucide-react";
+import { MapPin, ExternalLink } from "lucide-react";
 import type { experiences } from "@/lib/data";
 
 type Experience = (typeof experiences)[number];
@@ -17,43 +17,58 @@ export default function ExperienceCard({
 }: ExperienceCardProps) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, x: -20 }}
+      whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.08 }}
-      className="border-b border-[var(--border)] py-8 last:border-0 md:py-10"
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+      className="group relative pl-8 sm:pl-10"
     >
-      <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
-        <div>
-          <a
-            href={experience.companyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-lg font-semibold text-[var(--foreground)] transition hover:text-[var(--accent)]"
-          >
-            {experience.company}
-          </a>
-          <p className="text-[var(--accent)]">{experience.role}</p>
-        </div>
-        <div className="flex flex-col gap-1 text-sm text-[var(--muted)] md:text-right">
-          <span>{experience.dateRange}</span>
-          <span className="flex items-center gap-1 md:justify-end">
-            <MapPin size={14} />
-            {experience.location}
-          </span>
-        </div>
+      <div className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-[var(--accent)] via-[var(--border)] to-transparent" />
+      <div className="absolute left-0 top-2 -translate-x-[4.5px] sm:-translate-x-[4px]">
+        <div className="h-2.5 w-2.5 rounded-full border-2 border-[var(--accent)] bg-[var(--background)] transition-colors group-hover:bg-[var(--accent)]" />
       </div>
-      <ul className="mt-4 space-y-2 pl-0">
-        {experience.bullets.map((bullet, i) => (
-          <li
-            key={i}
-            className="flex gap-2 text-[var(--foreground)]/90 md:gap-3"
-          >
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-            <span className="text-sm leading-relaxed sm:text-base">{bullet}</span>
-          </li>
-        ))}
-      </ul>
+
+      <div className="pb-10 last:pb-0 sm:pb-12">
+        <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+              <a
+                href={experience.companyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-lg font-bold text-[var(--foreground)] transition hover:text-[var(--accent)]"
+              >
+                {experience.company}
+                <ExternalLink size={14} className="text-[var(--muted)]" />
+              </a>
+            </div>
+            <p className="mt-0.5 text-sm font-semibold text-[var(--accent)] sm:text-base">
+              {experience.role}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 text-sm text-[var(--muted)]">
+            <span className="rounded-md border border-[var(--border)] bg-[var(--card)] px-3 py-1 font-mono text-xs">
+              {experience.dateRange}
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <MapPin size={12} />
+              {experience.location}
+            </span>
+          </div>
+        </div>
+
+        <ul className="space-y-3">
+          {experience.bullets.map((bullet, i) => (
+            <li
+              key={i}
+              className="flex gap-3 text-sm leading-relaxed text-[var(--foreground-secondary)] sm:text-base"
+            >
+              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--muted)]" />
+              {bullet}
+            </li>
+          ))}
+        </ul>
+      </div>
     </motion.article>
   );
 }
