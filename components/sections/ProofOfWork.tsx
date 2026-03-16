@@ -2,11 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, Loader2 } from "lucide-react";
+import { ExternalLink, Loader2, GitPullRequest } from "lucide-react";
 import { personal } from "@/lib/data";
 import type { GitHubPullRequest } from "@/lib/github";
 
 type Tab = "merged" | "open" | "closed";
+
+const tabConfig: { id: Tab; label: string; accent: string }[] = [
+  { id: "merged", label: "Merged", accent: "text-[var(--accent-3)]" },
+  { id: "open", label: "Open", accent: "text-[var(--accent)]" },
+  { id: "closed", label: "Closed", accent: "text-[var(--fg-2)]" },
+];
 
 export default function ProofOfWork() {
   const [tab, setTab] = useState<Tab>("merged");
@@ -29,57 +35,67 @@ export default function ProofOfWork() {
       .catch(() => setLoading(false));
   }, [username]);
 
-  const tabs: { id: Tab; label: string }[] = [
-    { id: "merged", label: "Merged" },
-    { id: "open", label: "Open" },
-    { id: "closed", label: "Closed" },
-  ];
-
   const list = prs ? prs[tab] : [];
 
   return (
-    <section className="scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <section className="scroll-mt-20 px-4 py-24 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-12"
+          transition={{ duration: 0.4 }}
+          className="mb-16"
         >
-          <h2 className="mb-2 text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl md:text-4xl">
+          <span className="section-label">Open Source</span>
+          <h2 className="mb-3 text-3xl font-extrabold tracking-tight text-[var(--fg)] sm:text-4xl md:text-5xl">
             Proof of Work
           </h2>
-          <p className="max-w-2xl text-[var(--muted)]">
+          <p className="max-w-2xl text-base text-[var(--fg-2)] sm:text-lg">
             Open source contributions and merged pull requests.
           </p>
         </motion.div>
 
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--background)]">
+        <div className="rounded-2xl border border-[var(--border)] bg-white/[0.025] overflow-hidden">
+          {/* Tabs */}
           <div className="flex border-b border-[var(--border)]">
-            {tabs.map((t) => (
+            {tabConfig.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
-                className={`flex-1 px-4 py-3 text-sm font-medium transition sm:px-6 ${
+                className={`flex-1 px-4 py-3.5 text-sm font-medium transition-all duration-150 ${
                   tab === t.id
-                    ? "border-b-2 border-[var(--accent)] text-[var(--accent)]"
-                    : "text-[var(--muted)] hover:text-[var(--foreground)]"
+                    ? `border-b-2 border-[var(--accent)] ${t.accent}`
+                    : "text-[var(--fg-2)] hover:text-[var(--fg)]"
                 }`}
               >
                 {t.label}
+                {prs && (
+                  <span className="ml-2 rounded-full bg-white/[0.07] px-2 py-0.5 text-xs">
+                    {prs[t.id].length}
+                  </span>
+                )}
               </button>
             ))}
           </div>
-          <div className="min-h-[200px] p-4 sm:p-6">
+
+          {/* Content */}
+          <div className="min-h-[200px] p-5 sm:p-6">
             {loading ? (
               <div className="flex items-center justify-center py-12">
-                <Loader2 size={32} className="animate-spin text-[var(--accent)]" />
+                <Loader2
+                  size={28}
+                  className="animate-spin text-[var(--accent)]"
+                />
               </div>
             ) : list.length === 0 ? (
-              <p className="py-12 text-center text-[var(--muted)]">
-                No pull requests in this category.
-              </p>
+              <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
+                <GitPullRequest size={32} className="text-[var(--fg-2)]/40" />
+                <p className="text-sm text-[var(--fg-2)]">
+                  No pull requests in this category.
+                </p>
+              </div>
             ) : (
               <ul className="space-y-3">
                 {list.slice(0, 10).map((pr) => (
@@ -88,21 +104,23 @@ export default function ProofOfWork() {
                       href={pr.html_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-start justify-between gap-4 text-sm"
+                      className="group flex items-start justify-between gap-4 rounded-xl border border-transparent p-3 transition-all duration-150 hover:border-[var(--border)] hover:bg-white/[0.03]"
                     >
-                      <span className="text-[var(--foreground)] group-hover:text-[var(--accent)]">
-                        {pr.title}
-                      </span>
+                      <div className="min-w-0">
+                        <span className="block text-sm text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
+                          {pr.title}
+                        </span>
+                        {pr.repo && (
+                          <span className="mt-1 block text-xs text-[var(--fg-2)]">
+                            {pr.repo}
+                          </span>
+                        )}
+                      </div>
                       <ExternalLink
-                        size={16}
-                        className="shrink-0 text-[var(--muted)] group-hover:text-[var(--accent)]"
+                        size={14}
+                        className="mt-0.5 shrink-0 text-[var(--fg-2)] transition-colors group-hover:text-[var(--accent)]"
                       />
                     </a>
-                    {pr.repo && (
-                      <span className="mt-1 block text-xs text-[var(--muted)]">
-                        {pr.repo}
-                      </span>
-                    )}
                   </li>
                 ))}
               </ul>

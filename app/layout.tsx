@@ -7,16 +7,17 @@ import Footer from "@/components/layout/Footer";
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-plus-jakarta",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Rajvi Zala | Full-Stack Developer & AI Engineer",
+  title: "Rajvi Zala | AI Engineer & Full-Stack Developer",
   description:
-    "Full-Stack Developer & AI Engineer building scalable systems and intelligent applications. Specializing in Distributed Systems, RAG Pipelines, and Production ML.",
+    "AI Engineer and Full-Stack Developer building scalable distributed systems and production-grade AI applications. Masters in AI from University at Buffalo. Specializing in RAG pipelines, LLM inference, and end-to-end ML systems.",
   openGraph: {
-    title: "Rajvi Zala | Full-Stack Developer & AI Engineer",
+    title: "Rajvi Zala | AI Engineer & Full-Stack Developer",
     description:
-      "Full-Stack Developer & AI Engineer building scalable systems and intelligent applications.",
+      "Building scalable distributed systems and production-grade AI applications. Specializing in RAG pipelines, LLM inference, and distributed ML.",
   },
 };
 
