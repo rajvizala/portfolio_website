@@ -4,15 +4,12 @@ import "./globals.css";
 import "./background.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { siteUrl } from "@/lib/site";
 
 const title = "Rajvi Zala — Solutions Architect at AWS";
-const description = "Solutions Architect at AWS working on cloud systems, AI search, and human motion generation. Explore projects, experience, and research.";
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-website-ten-woad-80.vercel.app"),
+  metadataBase: siteUrl,
   title: { default: title, template: "%s | Rajvi Zala" },
-  description,
-  openGraph: { title, description, type: "website", siteName: "Rajvi Zala", images: ["/social.jpg"] },
-  twitter: { card: "summary_large_image", images: ["/social.jpg"] },
 };
 export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
 

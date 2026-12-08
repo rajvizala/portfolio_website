@@ -1,6 +1,6 @@
 # Rajvi Zala
 
-[Live portfolio](https://portfolio-website-ten-woad-80.vercel.app)
+[Live portfolio](https://rajvizala.vercel.app)
 
 The site uses Next.js App Router, React, TypeScript, and Lucide icons. The homepage introduces Rajvi’s work, experience, education, and public GitHub activity. Each project has a shareable page under `/projects`.
 
@@ -16,7 +16,7 @@ Run `npm ci` and `npm run dev`, then visit http://localhost:3000. Before publish
 - Keep project artwork in `public/`. The social preview is `public/social.jpg`.
 - The GitHub feed works without credentials. An optional server-side `GITHUB_TOKEN` raises the request limit. The query is restricted to public pull requests. If GitHub is unavailable, visitors can still follow the profile link.
 
-The existing Vercel project tracks the GitHub main branch for production. If the primary domain changes, update the metadata base, sitemap, and robots URL.
+The existing Vercel project tracks the GitHub main branch for production. If the primary domain changes, update the live link above and `siteUrl` in `lib/site.ts`. The canonical links, social previews, sitemap, and robots file all use that address.
 
 ## Motion and interaction
 

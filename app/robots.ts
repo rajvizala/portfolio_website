@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/", disallow: "/api/" },
-    sitemap: "https://portfolio-website-ten-woad-80.vercel.app/sitemap.xml",
+    sitemap: new URL("/sitemap.xml", siteUrl).href,
   };
 }

@@ -14,8 +14,10 @@ export const work = [
     id: "collegebot", title: "CollegeBot", image: "college",
     category: "Search & retrieval", tech: ["LangChain", "Zephyr-7B", "FAISS", "BM25", "Flask"],
     summary: "Answering student questions across 800+ university pages.",
-    source: null,
+    source: "https://github.com/rajvizala/CollegeBot",
+    sourceLabel: "View reconstruction on GitHub",
     story: [
+      ["About the code", "The results below come from the original CollegeBot. The public repository is an independent reconstruction in progress, starting with tests that check citations against fictional campus policies."],
       ["The problem", "University information was scattered across more than 800 web pages. Students had to know where to look, and support staff repeatedly answered similar questions."],
       ["Finding the right passage", "I built the pipeline from web ingestion to the question-answering API. FAISS finds passages with similar meanings, while BM25 picks up exact terms such as course names. Reranking the combined results raised answer precision from 68% to 82%."],
       ["Faster answers", "I cached repeated requests in memory and optimized the API. Average response time fell from six seconds to three, and manual support tickets dropped by an estimated 40%."],

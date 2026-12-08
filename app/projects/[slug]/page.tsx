@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { work } from "@/lib/work";
+import { pageMetadata } from "@/lib/site";
 
 type Props = { params: Promise<{slug: string}> };
 export const dynamicParams = false;
@@ -15,7 +16,10 @@ async function findProject({params}: Props) {
 
 export async function generateMetadata(props: Props) {
   const p = await findProject(props);
-  return {title:p.title, description:p.summary, openGraph:{title:p.title, description:p.summary, images:[`/${p.image}.webp`]}};
+  return {
+    title: p.title,
+    ...pageMetadata(`/projects/${p.id}`, `${p.title} | Rajvi Zala`, p.summary, `/${p.image}.webp`),
+  };
 }
 
 export default async function ProjectPage(props: Props) {
@@ -28,7 +32,7 @@ export default async function ProjectPage(props: Props) {
         <p className="eyebrow">{p.category}</p>
         <h1>{p.title}</h1>
         <p className="summary">{p.summary}</p>
-        {p.source && <a className="pill primary" href={p.source}>View on GitHub <ArrowUpRight size={17}/></a>}
+        <a className="pill primary" href={p.source}>{"sourceLabel" in p ? p.sourceLabel : "View on GitHub"} <ArrowUpRight size={17}/></a>
       </div>
       <Image src={`/${p.image}.webp`} alt="" width={1200} height={800} unoptimized priority/>
     </div>
