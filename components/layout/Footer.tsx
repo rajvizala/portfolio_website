@@ -1,44 +1,17 @@
-import Link from "next/link";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { personal } from "@/lib/data";
 
 export default function Footer() {
-  return (
-    <footer className="border-t border-[var(--border)] bg-[var(--background)]">
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-          <p className="text-sm text-[var(--muted)]">
-            (c) {new Date().getFullYear()} {personal.name}. All rights reserved.
-          </p>
-          <div className="flex gap-6">
-            <a
-              href={personal.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="text-[var(--muted)] transition hover:text-[var(--accent)]"
-            >
-              <Github size={20} />
-            </a>
-            <a
-              href={personal.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="text-[var(--muted)] transition hover:text-[var(--accent)]"
-            >
-              <Linkedin size={20} />
-            </a>
-            <a
-              href={`mailto:${personal.email}`}
-              aria-label="Email"
-              className="text-[var(--muted)] transition hover:text-[var(--accent)]"
-            >
-              <Mail size={20} />
-            </a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
+  return <footer id="contact" className="wrap section contact">
+    <p className="eyebrow">Contact</p>
+    <h2>Let’s talk<span>.</span></h2>
+    <a className="email" href={`mailto:${personal.email}`}>{personal.email} <ArrowUpRight/></a>
+    <div className="foot-links">
+      <a href={personal.github}>GitHub <ArrowUpRight/></a>
+      <a href={personal.linkedin}>LinkedIn <ArrowUpRight/></a>
+      <a href="/resume.pdf">Résumé <ArrowUpRight/></a>
+      <a href={`tel:+1${personal.phone.replace(/\D/g, "")}`}>Call <ArrowUpRight/></a>
+    </div>
+    <div className="end"><small>© {new Date().getFullYear()} Rajvi Zala</small><a href="#top">Back to top <ArrowUp size={16}/></a></div>
+  </footer>;
 }

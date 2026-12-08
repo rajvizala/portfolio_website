@@ -1,59 +1,41 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { MapPin } from "lucide-react";
+import { Plus } from "lucide-react";
 import type { experiences } from "@/lib/data";
 
 type Experience = (typeof experiences)[number];
 
-interface ExperienceCardProps {
-  experience: Experience;
-  index?: number;
-}
+const stories: Record<Experience["role"], string> = {
+  "AI Engineering Intern":
+    "I built a distributed cache that reused answers across thousands of concurrent queries, cutting inference costs by 55–60%. I also built a Neo4j recommendation service and tracked latency and token usage with Langfuse and Grafana.",
+  "Research Assistant":
+    "At the Human Behavior Modelling Lab, I trained models to animate 3D characters for children’s learning applications. I used a VQ-VAE to represent motion as tokens, then fine-tuned a model to predict how a character would move next.",
+  "Jr. Software Engineer":
+    "I cut cloud costs by 40% by changing how backend services used memory. I also built a system that connected Jira and ServiceNow so teams could automate tasks across both tools.",
+  "Jr. Software Engineer (Intern)":
+    "I combined PostgreSQL search with metadata filters, improving query accuracy by 60% and reducing lookup costs by 30%. Changes to Elasticsearch indexing cut retrieval latency by 20%.",
+};
 
 export default function ExperienceCard({
   experience,
-  index = 0,
-}: ExperienceCardProps) {
+  initiallyOpen,
+}: {
+  experience: Experience;
+  initiallyOpen: boolean;
+}) {
+  const { company, role, dateRange, location } = experience;
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.08 }}
-      className="border-b border-[var(--border)] py-8 last:border-0 md:py-10"
-    >
-      <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
-        <div>
-          <a
-            href={experience.companyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-lg font-semibold text-[var(--foreground)] transition hover:text-[var(--accent)]"
-          >
-            {experience.company}
-          </a>
-          <p className="text-[var(--accent)]">{experience.role}</p>
-        </div>
-        <div className="flex flex-col gap-1 text-sm text-[var(--muted)] md:text-right">
-          <span>{experience.dateRange}</span>
-          <span className="flex items-center gap-1 md:justify-end">
-            <MapPin size={14} />
-            {experience.location}
-          </span>
-        </div>
+    <details className="career-row" open={initiallyOpen}>
+      <summary>
+        <span className="career-role">
+          <strong>{company.includes("University at Buffalo") ? "University at Buffalo" : company}</strong>
+          <span>{role}</span>
+        </span>
+        <span className="career-date">{dateRange}</span>
+        <Plus className="background-toggle" size={19} aria-hidden="true" />
+      </summary>
+      <div className="career-story">
+        <p>{stories[role]}</p>
+        <p className="career-location">{location}</p>
       </div>
-      <ul className="mt-4 space-y-2 pl-0">
-        {experience.bullets.map((bullet, i) => (
-          <li
-            key={i}
-            className="flex gap-2 text-[var(--foreground)]/90 md:gap-3"
-          >
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-            <span className="text-sm leading-relaxed sm:text-base">{bullet}</span>
-          </li>
-        ))}
-      </ul>
-    </motion.article>
+    </details>
   );
 }

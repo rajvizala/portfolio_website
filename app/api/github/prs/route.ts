@@ -1,10 +1,12 @@
-import { NextRequest } from "next/server";
 import { fetchPullRequests } from "@/lib/github";
+import { personal } from "@/lib/data";
 
-export async function GET(request: NextRequest) {
-  const username = request.nextUrl.searchParams.get("username") || "rajvizala";
-  const token = process.env.GITHUB_TOKEN;
-
-  const data = await fetchPullRequests(username, token || undefined);
-  return Response.json(data);
+export async function GET() {
+  const username = new URL(personal.github).pathname.slice(1);
+  try {
+    const data = await fetchPullRequests(username, process.env.GITHUB_TOKEN);
+    return Response.json(data, { headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" } });
+  } catch {
+    return Response.json({ error: "GitHub activity unavailable" }, { status: 503 });
+  }
 }

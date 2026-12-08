@@ -20,12 +20,12 @@ export async function fetchPullRequests(
   }
 
   const res = await fetch(
-    `https://api.github.com/search/issues?q=author:${username}+type:pr&per_page=30&sort=updated`,
+    `https://api.github.com/search/issues?q=author:${encodeURIComponent(username)}+type:pr+is:public&per_page=30&sort=updated`,
     { headers, next: { revalidate: 3600 } }
   );
 
   if (!res.ok) {
-    return { merged: [], open: [], closed: [] };
+    throw new Error("GitHub search unavailable");
   }
 
   const data = await res.json();

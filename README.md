@@ -1,41 +1,19 @@
-# Rajvi Zala - Portfolio
+# Rajvi Zala
 
-A responsive portfolio website built with Next.js 15, TypeScript, Tailwind CSS, and Framer Motion.
+[Live portfolio](https://portfolio-website-ten-woad-80.vercel.app)
 
-## Tech Stack
+The site uses Next.js App Router, React, TypeScript, and Lucide icons. The homepage introduces Rajvi’s work, experience, education, and public GitHub activity. Each project has a shareable page under `/projects`.
 
-- Next.js 15 (App Router)
-- TypeScript
-- Tailwind CSS
-- Framer Motion
-- Lucide React
+## Local development
 
-## Getting Started
+Run `npm ci` and `npm run dev`, then visit http://localhost:3000. Before publishing, run `npm run lint` and `npm run build`. Use `npm start` to check the production build locally.
 
-```bash
-npm install
-npm run dev
-```
+## Updating the site
 
-Open [http://localhost:3000](http://localhost:3000).
+- Edit project copy, links, and cover names in `lib/work.ts`. Each project automatically appears in the grid, project navigation, and sitemap.
+- Edit contact details, education, and skills in `lib/data.ts`. Experience summaries live in `components/ui/ExperienceCard.tsx`.
+- Replace `public/resume.pdf` and `public/resume-software.pdf` when the AI and software engineering résumés change.
+- Keep project artwork in `public/`. The social preview is `public/social.jpg`.
+- The GitHub feed works without credentials. An optional server-side `GITHUB_TOKEN` raises the request limit. The query is restricted to public pull requests. If GitHub is unavailable, visitors can still follow the profile link.
 
-## Build
-
-```bash
-npm run build
-npm start
-```
-
-## Deploy on Vercel
-
-1. Push to GitHub
-2. Import repo at [vercel.com](https://vercel.com)
-3. Deploy (Next.js auto-detected)
-
-Optional: Add `GITHUB_TOKEN` environment variable for Proof of Work (GitHub PRs) section.
-
-## Project Structure
-
-- `app/` - Pages and layout
-- `components/` - UI components and sections
-- `lib/` - Data and utilities
+The existing Vercel project tracks the GitHub main branch for production. If the primary domain changes, update the metadata base, sitemap, and robots URL.

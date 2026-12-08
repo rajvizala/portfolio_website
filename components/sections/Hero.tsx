@@ -1,52 +1,24 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { hero, personal } from "@/lib/data";
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { personal } from "@/lib/data";
+import Sculpture from "@/components/ui/Sculpture";
 
 export default function Hero() {
-  return (
-    <section className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32 xl:py-40">
-      <div className="mx-auto max-w-4xl xl:max-w-5xl">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-2 text-sm font-medium uppercase tracking-widest text-[var(--accent)]"
-        >
-          {personal.location}
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
-        >
-          {personal.name}
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="mb-8 text-lg font-medium text-[var(--foreground)] sm:text-xl md:text-2xl"
-        >
-          {hero.tagline}
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="space-y-3"
-        >
-          {hero.valueProps.map((prop, i) => (
-            <div key={i} className="flex gap-3 text-[var(--muted)] sm:gap-4">
-              <span className="mt-1.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent)]/20 text-xs font-semibold text-[var(--accent)]">
-                {i + 1}
-              </span>
-              <p className="text-base leading-relaxed sm:text-lg">{prop}</p>
-            </div>
-          ))}
-        </motion.div>
+  return <section className="wrap hero" aria-labelledby="name">
+    <div className="intro">
+      <p className="location"><MapPin size={15} aria-hidden="true"/> New York, NY</p>
+      <h1 id="name">Rajvi Zala<span>.</span></h1>
+      <p className="role">AI Engineer &amp; Full-Stack Developer</p>
+      <p className="intro-copy">I build search systems and models that generate human motion. I also work on making AI faster and less expensive to run.</p>
+      <div className="actions">
+        <a className="pill primary" href="#projects">View work <ArrowDown size={18}/></a>
+        <a className="pill" href="/resume.pdf" target="_blank" rel="noopener">Résumé <ArrowUpRight size={18}/></a>
       </div>
-    </section>
-  );
+      <div className="social">
+        <a href={personal.github} aria-label="GitHub"><Github/></a>
+        <a href={personal.linkedin} aria-label="LinkedIn"><Linkedin/></a>
+        <a href={`mailto:${personal.email}`} aria-label="Email Rajvi"><Mail/></a>
+      </div>
+    </div>
+    <Sculpture />
+  </section>;
 }

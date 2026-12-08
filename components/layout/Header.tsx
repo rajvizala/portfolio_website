@@ -1,83 +1,49 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import { useState } from "react";
-import { personal } from "@/lib/data";
+
+const links = [["projects", "Work"], ["experience", "Experience"], ["about", "About"]];
 
 export default function Header() {
-  const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/#projects", label: "Projects" },
-    { href: "/#experience", label: "Experience" },
-    { href: "/#education", label: "Education" },
-    { href: "/#skills", label: "Skills" },
-    { href: "/#contact", label: "Contact" },
-    { href: "/projects", label: "All Projects" },
-  ];
-
-  return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="text-lg font-semibold tracking-tight text-[var(--foreground)] transition hover:text-[var(--accent)] sm:text-xl"
-        >
-          {personal.name.split(" ")[0]}
-        </Link>
-
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-6 md:flex lg:gap-8">
-          {navLinks.map((link) => {
-            const isActive =
-              (link.href === "/" && pathname === "/") ||
-              (link.href === "/projects" && pathname === "/projects");
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-sm transition hover:text-[var(--accent)] ${
-                  isActive ? "text-[var(--accent)]" : "text-[var(--muted)]"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          aria-label="Toggle menu"
-          className="rounded p-2 text-[var(--foreground)] md:hidden"
-          onClick={() => setMobileOpen((o) => !o)}
-        >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const path = usePathname();
+  useEffect(() => { setOpen(false); }, [path]);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: Event) => { if (!header.current?.contains(e.target as Node)) setOpen(false); };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); toggle.current?.focus(); }
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("focusin", close);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("focusin", close);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+  return <header className="mast" ref={header}>
+    <div className="wrap bar" onClick={e => { if ((e.target as Element).closest("a")) setOpen(false); }}>
+      <Link className="mark" href="/#top" aria-label="Rajvi Zala home">
+        <svg viewBox="0 0 52 32" width="43" height="30" fill="currentColor" aria-hidden="true">
+          <path d="M1 2h16c13 0 14 16 4 19l6 9h-9L10 16h7c4 0 4-7 0-7H1zm0 12h7v16H1zM27 2h23v6L35 23h15v7H26v-6L41 9H27z"/>
+        </svg>
+      </Link>
+      <div className="nav-actions">
+        <a href="#contact" className="pill talk">Let’s talk <ArrowUpRight size={17}/></a>
+        <button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="navigation" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
+          {open ? <X/> : <Menu/>}
         </button>
       </div>
-
-      {/* Mobile nav dropdown */}
-      {mobileOpen && (
-        <nav className="absolute left-0 right-0 top-full border-b border-[var(--border)] bg-[var(--background)] px-4 py-4 md:hidden">
-          <div className="flex flex-col gap-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-[var(--foreground)] hover:text-[var(--accent)]"
-                onClick={() => setMobileOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </nav>
-      )}
-    </header>
-  );
+      <nav id="navigation" aria-label="Main" className={open ? "visible" : ""}>
+        {links.map(([id, name]) => <Link key={id} href={`/#${id}`}>{name}</Link>)}
+      </nav>
+    </div>
+  </header>;
 }

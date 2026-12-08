@@ -1,0 +1,140 @@
+.background-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.4fr);
+  gap: clamp(32px, 7vw, 108px);
+  align-items: start;
+}
+
+.background-grid :is(#education, #skills) { scroll-margin-top: 100px; }
+.background-grid summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+  list-style: none;
+}
+.background-grid summary::-webkit-details-marker { display: none; }
+.background-grid .background-toggle {
+  box-sizing: content-box;
+  flex: none;
+  padding: 7px;
+  border-radius: 50%;
+  border: 1px solid #45454c;
+  color: #eeeef3;
+}
+.background-grid details[open] > summary .background-toggle {
+  transform: rotate(45deg);
+}
+.background-grid summary:is(:hover, :focus-visible) .background-toggle {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.background-grid .background-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #f4f4f7;
+}
+.background-grid .background-link:is(:hover, :focus-visible),
+.source-feed li a:is(:hover, :focus-visible) { color: var(--accent); }
+
+.career-row + .career-row { border-top: 1px solid var(--line); }
+.career-row summary { padding-block: 24px; }
+.career-row:first-child summary { padding-top: 4px; }
+.career-row:last-child:not([open]) summary { padding-bottom: 0; }
+.career-role { display: grid; gap: 5px; }
+.career-role strong, .study-list h3, .background-skills summary {
+  font-size: clamp(21px, 1.8vw, 26px);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+}
+.career-role > span, .career-date, .career-location, .study-list article > span {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.career-date { margin-left: auto; white-space: nowrap; }
+.career-story { max-width: 60ch; padding: 0 32px 26px 0; }
+.career-story p:first-child, .about-intro p, .source-fallback, .source-feed p {
+  color: #bebec7;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.career-story .career-location { margin-top: 12px; font-size: 13px; }
+.about-intro p { margin-top: 22px; max-width: 42ch; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; }
+.study-list { padding-top: 4px; }
+.study-list article {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 12px;
+  margin-top: 23px;
+}
+.study-list h4 { font-size: 17px; line-height: 1.45; font-weight: 500; letter-spacing: -.015em; }
+.study-list p { grid-column: 1 / -1; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.background-skills { margin-top: 30px; border-top: 1px solid var(--line); }
+.background-skills summary { justify-content: space-between; padding-top: 24px; }
+.background-skills dl { display: grid; gap: 18px; margin-top: 22px; }
+.background-skills dl > div { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; font-size: 15px; line-height: 1.6; }
+.background-skills dd { color: var(--muted); margin: 0; }
+
+.source-filters {
+  display: flex;
+  gap: 26px;
+  border-bottom: 1px solid var(--line);
+}
+.source-filters button {
+  padding: 0 1px 10px;
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  text-transform: capitalize;
+  color: var(--muted);
+  font-size: 15px;
+  cursor: pointer;
+}
+.source-filters button[aria-pressed="true"] { color: white; border-bottom-color: var(--accent); }
+.source-filters button:hover { color: white; }
+.source-feed ul { list-style: none; padding: 0; }
+.source-feed li + li { border-top: 1px solid var(--line); }
+.source-feed li a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding-block: 17px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.source-feed li a > svg:first-child, .source-fallback a { color: var(--accent); }
+.source-feed li small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+.source-feed p { padding-block: 22px; }
+.source-fallback { padding-top: 10px; }
+.source-fallback a:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .background-grid .background-toggle { transition: transform .2s ease, color .2s ease, border-color .2s ease; }
+}
+@media (max-width: 900px) {
+  .background-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .about-intro p { max-width: 60ch; }
+  .source-fallback, .study-list { padding-top: 0; }
+}
+@media (max-width: 600px) {
+  .career-row summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 16px;
+    padding-block: 20px;
+  }
+  .career-date { grid-column: 1; margin: 0; font-size: 13px; }
+  .career-row .background-toggle { grid-column: 2; grid-row: 1 / span 2; }
+  .career-story { padding-right: 0; }
+  .background-skills dl > div { grid-template-columns: 1fr; gap: 2px; }
+  .study-list article { grid-template-columns: 1fr; }
+  .study-list article > span { order: 1; font-size: 13px; }
+  .source-feed li a { gap: 11px; }
+}

@@ -7,15 +7,6 @@ export const personal = {
   github: "https://github.com/rajvizala",
 } as const;
 
-export const hero = {
-  tagline: "Full-Stack Developer & AI Engineer",
-  valueProps: [
-    "Building scalable systems and intelligent applications.",
-    "Specializing in Distributed Systems, RAG Pipelines, and Production ML.",
-    "Creating data-driven products that scale, reason, and deliver impact.",
-  ],
-} as const;
-
 export const education = [
   {
     institution: "University at Buffalo, NY",
@@ -80,35 +71,6 @@ export const experiences = [
       "Developed a robust web data ingestion microservice with API rate limiting and distributed task queues.",
       "Engineered backend pipelines using Elasticsearch with optimized indexing, achieving 20% reduction in retrieval latency.",
     ],
-  },
-] as const;
-
-export const projects = [
-  {
-    id: "collegebot",
-    title: "CollegeBot",
-    subtitle: "Production RAG Pipeline",
-    description:
-      "Architected and deployed a full-stack production RAG system that scraped and processed 800+ university web pages, implementing hybrid retrieval (FAISS + BM25) with reranking to improve answer precision from 68% to 82%.",
-    highlights: [
-      "Added intelligent in-memory caching and API optimizations, reducing average response time from 6s to 3s.",
-      "Owned end-to-end delivery from data ingestion to monitoring, resulting in ~40% reduction in manual support tickets.",
-    ],
-    tech: ["LangChain", "Zephyr-7B", "FAISS", "Flask"],
-    link: null,
-  },
-  {
-    id: "smart-library",
-    title: "Smart Library Assistant",
-    subtitle: "Full-Stack Mobile Backend",
-    description:
-      "Led backend development of a Django REST API with SQLite database, user authentication, and transaction logic for 500+ book records, ensuring reliable performance under multi-user load.",
-    highlights: [
-      "Built TF-IDF content-based recommendation engine and integrated natural language query understanding.",
-      "Delivered full end-to-end system including voice features and deployment.",
-    ],
-    tech: ["Django", "Flutter", "Snips-NLU"],
-    link: null,
   },
 ] as const;
 
