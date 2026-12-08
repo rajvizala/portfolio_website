@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import ScrollMotion from "@/components/ui/ScrollMotion";
 import "./globals.css";
 import "./background.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
-const title = "Rajvi Zala — AI Engineer & Full-Stack Developer";
-const description = "New York–based engineer building AI applications, search systems, and software for human motion. Explore projects, experience, and research.";
+const title = "Rajvi Zala — Solutions Architect at AWS";
+const description = "Solutions Architect at AWS working on cloud systems, AI search, and human motion generation. Explore projects, experience, and research.";
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-website-ten-woad-80.vercel.app"),
   title: { default: title, template: "%s | Rajvi Zala" },
@@ -21,5 +22,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <Header />
     <main id="main">{children}</main>
     <Footer />
+    <ScrollMotion />
   </body></html>;
 }

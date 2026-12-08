@@ -138,3 +138,7 @@
   .study-list article > span { order: 1; font-size: 13px; }
   .source-feed li a { gap: 11px; }
 }
+
+.career-brief { display: flex; align-items: center; gap: 20px; padding: 24px 56px 24px 0; }
+.career-brief:first-child { padding-top: 4px; }
+@media(max-width:600px) { .career-brief { display: grid; gap: 6px; padding: 20px 0; } }

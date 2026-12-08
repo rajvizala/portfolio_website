@@ -1,9 +1,9 @@
 export const personal = {
   name: "Rajvi Zala",
-  location: "New York, NY",
+  location: "United States",
   phone: "716-730-9620",
   email: "rajvisinhzala@gmail.com",
-  linkedin: "https://linkedin.com/in/rajvizala7107",
+  linkedin: "https://www.linkedin.com/in/rajvizala/",
   github: "https://github.com/rajvizala",
 } as const;
 
@@ -24,53 +24,40 @@ export const education = [
 
 export const experiences = [
   {
-    company: "DTG",
-    companyUrl: "https://dtg.com",
-    role: "AI Engineering Intern",
-    location: "Syracuse, NY",
-    dateRange: "May 2025 — Oct 2025",
-    bullets: [
-      "Engineered a distributed caching layer for high-throughput pipelines that reduced inference costs by 55–60% while handling thousands of concurrent queries.",
-      "Designed and deployed a scalable user personalization microservice using Neo4J graph database to build dynamic knowledge graphs from user signals.",
-      "Architected an interoperable MCP server with Google ADK framework and A2A protocol, maintaining 99.9% uptime.",
-      "Built a full observability pipeline with LangFuse and Grafana to monitor latency, token usage, and system health in real time.",
-    ],
+    company: "Amazon Web Services",
+    role: "Solutions Architect",
+    dateRange: "Sep 2026 — Present",
+    story: null,
   },
   {
-    company: "Human Behavior Modelling Lab, University at Buffalo",
-    companyUrl: "https://buffalo.edu",
+    company: "Dassault Systèmes",
+    role: "AI Software Engineer · Internship",
+    dateRange: "Jun 2026 — Sep 2026",
+    story: null,
+  },
+  {
+    company: "University at Buffalo",
     role: "Research Assistant",
-    location: "Buffalo, NY",
-    dateRange: "Oct 2024 — Dec 2025",
-    bullets: [
-      "Implemented end-to-end training and inference pipelines for diffusion-based and VQ-VAE generative architectures for 3D agent assets.",
-      "Fine-tuned autoregressive models to generate motion tokens and integrated a trained VQ-VAE model as a tokenizer.",
-      "Conducted testing and validation with FID, Diversity, and MSE metrics to assess generation quality.",
-    ],
+    dateRange: "Feb 2026 — May 2026",
+    story: "I built PyTorch pipelines to generate motion for 3D characters in children’s learning software. I trained a VQ-VAE to encode motion as tokens, then fine-tuned a transformer to predict how the character would move next.",
+  },
+  {
+    company: "DTG",
+    role: "AI Engineering Intern",
+    dateRange: "May 2025 — Oct 2025",
+    story: "I built a distributed cache for language model requests. Based on cache hits, we estimated a 55–60% reduction in inference costs. I also built a Neo4j personalization service and tracked latency and token usage with Langfuse and Grafana.",
   },
   {
     company: "Turabit LLC",
-    companyUrl: "https://turabit.com",
-    role: "Jr. Software Engineer",
-    location: "Gujarat, India",
+    role: "Junior Software Engineer – NLP",
     dateRange: "Jan 2024 — Jul 2024",
-    bullets: [
-      "Designed and deployed a production-grade REST microservice, containerized with Docker and integrated into CI/CD pipelines.",
-      "Optimized backend memory management, reducing cloud infrastructure costs by 40% while ensuring low-latency API responses.",
-      "Built a modular workflow orchestration engine integrating Jira and ServiceNow.",
-    ],
+    story: "I built a named entity recognition service with DistilBERT and reduced GPU requirements for Mistral and Mixtral deployments by 40%. I also used LangGraph to handle failures in multi-step workflows.",
   },
   {
     company: "Turabit LLC",
-    companyUrl: "https://turabit.com",
-    role: "Jr. Software Engineer (Intern)",
-    location: "Gujarat, India",
-    dateRange: "Sept 2023 — Dec 2023",
-    bullets: [
-      "Architected a hybrid search system with PostgreSQL and dynamic metadata filtering, improving query accuracy by 60% and reducing lookup costs by 30%.",
-      "Developed a robust web data ingestion microservice with API rate limiting and distributed task queues.",
-      "Engineered backend pipelines using Elasticsearch with optimized indexing, achieving 20% reduction in retrieval latency.",
-    ],
+    role: "NLP Intern",
+    dateRange: "Aug 2023 — Dec 2023",
+    story: "I built a rate-limited web ingestion service for retrieval systems. Changes to indexing and sharding in Elasticsearch and Milvus reduced retrieval latency by 20%.",
   },
 ] as const;
 

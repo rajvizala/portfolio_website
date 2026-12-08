@@ -9,7 +9,7 @@ export default function Education() {
         <div className="about-intro">
           <h2 id="about-title">About me</h2>
           <p>
-            I’m Rajvi, an engineer based in New York. I work on the software
+            I’m Rajvi, a Solutions Architect at Amazon Web Services. I work on the software
             around AI models, from finding the right document for a question
             to making each answer faster and less expensive.
           </p>

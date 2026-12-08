@@ -11,7 +11,7 @@ export default function Experience() {
             <ExperienceCard
               key={experience.company + experience.dateRange}
               experience={experience}
-              initiallyOpen={index === 0}
+              initiallyOpen={index === experiences.findIndex(item => item.story)}
             />
           ))}
         </div>
